@@ -19,7 +19,7 @@ const collection = [
 });
 const N=collection.length, total=number(N-1);
 // One foreground ensures that two cutouts or display words can never overlap.
-function mountHero(hero, initial, listen, motion, signal) {
+function mountHero(hero, initial, listen, motion, signal, updateHash=true) {
  const get = selector => hero.querySelector(selector);
  const layer = get('.feature-layer'), art = get('.feature-art'), cursor = get('.drag-cursor');
  const label = get('.feature-label'), title = get('h2'), link = get('a');
@@ -104,7 +104,7 @@ function mountHero(hero, initial, listen, motion, signal) {
          current=i;
          warm(i);
          const entry=fade(layer,[{opacity:0,transform:'translateX('+(dir*24)+'px)'},{opacity:1,transform:'translateX(0)'}],duration*.65);
-         if(!preview && location.protocol!=='file:') history.replaceState(history.state,'','#'+collection[i].slug);
+         if(updateHash && !preview && location.protocol!=='file:') history.replaceState(history.state,'','#'+collection[i].slug);
          await Promise.all([background,entry]);
        } catch(error) {
          clearTimeout(timer);
@@ -158,22 +158,7 @@ class RivaneJewels extends HTMLElement{
    const listen=(node,type,fn,options={})=>node.addEventListener(type,fn,{...options,signal:this.events.signal});
    const find=q=>root.querySelector(q);
    this.find=find;
-   const requested=new URLSearchParams(location.search).get('piece');
-   const piece=collection.find(p=>p.slug===requested);
-   const details=`
-     <div class="detail-header"><span class="micro">RIVANE &nbsp; / &nbsp; A closer look</span>${piece ? `<a class="return micro" href="jewellery.html#${piece.slug}">← Back to the edit</a>` : '<button type="button" class="close" aria-label="Close details">×</button>'}</div>
-     <div class="focus">
-      <button class="zoom" type="button" aria-label="Zoom image" aria-pressed="false"><img alt=""></button>
-      <div class="detail-copy">
-       <p class="kicker"></p><h2 id="product-title"></h2><p class="body"></p>
-       <div class="tools"><button type="button" data-surface="light">Ivory</button><button type="button" data-surface="dark">Black</button>${preview?'<button type="button" data-surface="original">Original photo</button>':''}</div>
-       <p class="foot">Select the image to zoom in.</p>
-       ${preview?'<p class="foot">AI-edited preview. Check the setting and link pattern against the original before listing.</p>':''}
-      </div>
-     </div>
-   `;
-   root.innerHTML=style+(piece ? `<section class="product-view" aria-labelledby="product-title">${details}</section>` : `
-    <section class="feature" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured jewellery" aria-describedby="gestures">
+   const heroMarkup=`    <section class="feature" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured jewellery" aria-describedby="gestures">
      <p class="sr" id="gestures">Swipe, drag or use the left and right arrow keys to change pieces.</p>
      <div class="feature-room"></div><div class="feature-room feature-next"></div>
      <div class="feature-shade"></div>
@@ -194,6 +179,24 @@ class RivaneJewels extends HTMLElement{
      <div class="drag-cursor" aria-hidden="true">← DRAG →</div>
      <span class="sr announcement" aria-live="polite" aria-atomic="true"></span>
     </section>
+`;
+   if(this.hasAttribute('hero-only')){root.innerHTML=style+heroMarkup;mountHero(find('.feature'),0,listen,this.motion,this.events.signal,false);return;}
+   const requested=new URLSearchParams(location.search).get('piece');
+   const piece=collection.find(p=>p.slug===requested);
+   const details=`
+     <div class="detail-header"><span class="micro">RIVANE &nbsp; / &nbsp; A closer look</span>${piece ? `<a class="return micro" href="jewellery.html#${piece.slug}">← Back to the edit</a>` : '<button type="button" class="close" aria-label="Close details">×</button>'}</div>
+     <div class="focus">
+      <button class="zoom" type="button" aria-label="Zoom image" aria-pressed="false"><img alt=""></button>
+      <div class="detail-copy">
+       <p class="kicker"></p><h2 id="product-title"></h2><p class="body"></p>
+       <div class="tools"><button type="button" data-surface="light">Ivory</button><button type="button" data-surface="dark">Black</button>${preview?'<button type="button" data-surface="original">Original photo</button>':''}</div>
+       <p class="foot">Select the image to zoom in.</p>
+       ${preview?'<p class="foot">AI-edited preview. Check the setting and link pattern against the original before listing.</p>':''}
+      </div>
+     </div>
+   `;
+   root.innerHTML=style+(piece ? `<section class="product-view" aria-labelledby="product-title">${details}</section>` : `
+    ${this.hasAttribute('no-feature')?'':heroMarkup}
     <section class="list" id="all" aria-labelledby="all-title">
      <p class="kicker">01 — ${total} &nbsp; / &nbsp; The full edit</p>
      <h2 class="list-title" id="all-title">The <i>collection.</i></h2>
@@ -203,9 +206,9 @@ class RivaneJewels extends HTMLElement{
     <div class="track" role="region" aria-label="The RIVANE jewellery edit">
       <div class="stage">
        ${collection.map((p,i)=>`<section class="scene ${p.slug}" aria-label="${p.name}, piece ${i+1} of ${N}" style="opacity:${i?0:1}" ${i?'inert aria-hidden="true"':''}>
-          <img class="room" alt="" draggable="false" src="${p.room}" fetchpriority="${i?'low':'high'}">
+          <img class="room" alt="" draggable="false" data-src="${p.room}" fetchpriority="low" decoding="async">
           <div class="wash"></div><div class="word" aria-hidden="true">${p.word}</div>
-          <img class="piece" src="${p.src}" alt="${p.name}" draggable="false" fetchpriority="${i?'low':'high'}">
+          <img class="piece" data-src="${p.src}" alt="${p.name}" draggable="false" fetchpriority="low" decoding="async">
           <div class="count micro">${number(i)} <span>/ ${total}</span></div>
           <div class="copy">
            <p class="kicker">The Rivane Edit / ${number(i)}</p>
@@ -241,7 +244,7 @@ class RivaneJewels extends HTMLElement{
    listen(root,'click',e=>{
     if(e.target===this.dialog){this.dialog.close();return}
     const b=e.target.closest('button');if(!b)return;
-    if(b.classList.contains('back')){window.scrollTo({top:0,behavior:this.motion.matches?'instant':'smooth'});find('.feature').focus({preventScroll:true});return}
+    if(b.classList.contains('back')){window.scrollTo({top:0,behavior:this.motion.matches?'instant':'smooth'});find('.feature')?.focus({preventScroll:true});return}
     if(b.hasAttribute('data-go'))return this.go(Number(b.dataset.go));
     if(b===this.hint){if(this.active===N-1)this.all();else this.go(this.active+1);return}
     if(b.classList.contains('close')){this.dialog.close();return}
@@ -267,7 +270,7 @@ class RivaneJewels extends HTMLElement{
      return;
    }
    const hashIndex=()=>collection.findIndex(p=>p.slug===location.hash.slice(1)||(location.hash==='#cufflinks'&&p.kind==='Cufflinks'));
-   const selectHero=mountHero(find('.feature'),Math.max(0,hashIndex()),listen,this.motion,this.events.signal);
+   const selectHero=this.hasAttribute('no-feature')?null:mountHero(find('.feature'),Math.max(0,hashIndex()),listen,this.motion,this.events.signal);
    this.track=find('.track');this.stage=find('.stage');
    listen(this.stage,'transitionend',e=>{
      if(e.propertyName==='opacity'&&e.target.matches('.scene')&&e.target.getAttribute('aria-hidden')==='true')e.target.style.visibility='hidden';
@@ -294,7 +297,7 @@ class RivaneJewels extends HTMLElement{
    const openSection=()=>{
      if(location.hash==='#collection'){this.all();return}
      const i=hashIndex();
-     if(i>=0){selectHero(i);window.scrollTo({top:0,behavior:'instant'})}
+     if(i>=0){if(selectHero){selectHero(i);window.scrollTo({top:0,behavior:'instant'})}else this.go(i,false,true)}
    };
    listen(window,'hashchange',openSection);
    if(location.hash){
@@ -332,6 +335,14 @@ class RivaneJewels extends HTMLElement{
    const r=this.track.getBoundingClientRect(),span=Math.max(1,r.height-this.stage.offsetHeight);
    const pos=this.banner?(this.slide||0):Math.max(0,Math.min(N-1,(this.bar-r.top)/span*(N-1)));
    const active=Math.round(pos);
+   // The story is below the collection; load only nearby scenes as it approaches.
+   if(this.banner || (r.top < innerHeight * 1.5 && r.bottom > 0)){
+    for(const i of [active-1,active,active+1]){
+     if(i<0||i>=N)continue;
+     const layer=this.layers[i];
+     for(const img of [layer.room,layer.piece])if(img.dataset.src){img.src=img.dataset.src;delete img.dataset.src}
+    }
+   }
    const reduced=this.motion.matches;
    this.layers.forEach(({scene,room,piece,word,copy},i)=>{
     if(this.active!==active){

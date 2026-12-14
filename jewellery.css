@@ -1,4 +1,8 @@
 /* Shop by category: Men's Clothing and Jewellery. Uses the brand-theme palette. */
+.featured-jewellery .photo-product{background:#f1eeea}
+.featured-jewellery .photo-product img{object-fit:contain;padding:7%;background:#f1eeea}
+.featured-jewellery .page-product-link{color:inherit;text-decoration:none;display:block}
+.featured-jewellery .page-product-link:focus-visible{outline:2px solid #79553a;outline-offset:4px}
 .categories{padding:clamp(70px,9vw,120px) 4vw clamp(30px,4vw,50px);background:#fff}
 .categories__grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .category-card{position:relative;display:flex;align-items:flex-end;min-height:clamp(260px,24vw,360px);overflow:hidden;text-decoration:none;color:var(--ink,#111);background:var(--bone,#f3eae1)}

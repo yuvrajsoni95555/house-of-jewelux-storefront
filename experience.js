@@ -65,7 +65,7 @@ function cartLines(){return cart.map(i=>{const p=findProduct(i.id);return `<arti
 function renderCart(){
  const root=document.querySelector('#page-cart');if(!root)return;
  if(!cart.length){const seen=recentlyViewed().slice(0,3);root.innerHTML=`<div class="cart-empty"><p>Your bag is waiting.</p><a class="button button--dark" href="shop.html">Explore the collection ↗</a></div>${seen.length?`<section class="related"><h2 class="eyebrow">RECENTLY VIEWED</h2><div class="products-grid">${seen.map(card).join('')}</div></section>`:''}`;return;}
- root.innerHTML=`<div class="cart-layout"><div>${cartLines()}<a class="text-link" href="shop.html">Continue shopping ↗</a></div><aside class="cart-summary"><h2>Bag summary</h2><p><span>Items (${cartCount()})</span><strong>${money(subtotal())}</strong></p><p>Prices are not yet confirmed. Shipping and taxes will be provided when available.</p><a class="button button--dark button--full" href="checkout.html">Checkout <span>↗</span></a><small>Payment is not yet connected. Orders placed now are demo orders.</small><small><a href="info.html?topic=returns">3-day returns on unused pieces ↗</a></small></aside></div>`;
+ root.innerHTML=`<div class="cart-layout"><div>${cartLines()}<a class="text-link" href="shop.html">Continue shopping ↗</a></div><aside class="cart-summary"><h2>Bag summary</h2><p><span>Items (${cartCount()})</span><strong>${money(subtotal())}</strong></p><p>Prices are not yet confirmed. Shipping and taxes will be provided when available.</p><a class="button button--dark button--full" href="checkout.html">Checkout <span>↗</span></a><small>Checkout and payment are not available yet.</small><small><a href="info.html?topic=returns">3-day returns on unused pieces ↗</a></small></aside></div>`;
 }
 if(page==='cart')rerender=renderCart;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adjust]');if(!b)return;const [id,size,change]=b.dataset.adjust.split('|');changeQuantity(id,size,change);renderCart();});
@@ -74,22 +74,11 @@ const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh'
 if(page==='checkout'){
  const summary=document.querySelector('#checkout-summary'),form=document.querySelector('#checkout-form'),status=document.querySelector('#checkout-status'),place=document.querySelector('#place-order');
  form.elements.state.innerHTML='<option value="">Select state</option>'+STATES.map(s=>`<option>${s}</option>`).join('');
- const renderSummary=()=>{summary.innerHTML=cart.length?`<h2>Your bag</h2>${cart.map(i=>{const p=findProduct(i.id);return `<p>${p.name} · ${i.size} × ${i.quantity} <strong>${money(p.price*i.quantity)}</strong></p>`;}).join('')}<p>Items subtotal <strong>${money(subtotal())}</strong></p><p>Prices unconfirmed. Shipping and tax will be added when configured.</p>`:'<h2>Your bag is empty.</h2><a href="shop.html">Explore the collection ↗</a>';place.disabled=!cart.length;};
+ const renderSummary=()=>{summary.innerHTML=cart.length?`<h2>Your bag</h2>${cart.map(i=>{const p=findProduct(i.id);return `<p>${p.name} · ${i.size} × ${i.quantity} <strong>${money(p.price*i.quantity)}</strong></p>`;}).join('')}<p>Items subtotal <strong>${money(subtotal())}</strong></p><p>Prices unconfirmed. Shipping and tax will be added when configured.</p>`:'<h2>Your bag is empty.</h2><a href="shop.html">Explore the collection ↗</a>';place.disabled=true;};
  renderSummary();document.addEventListener('rivane:sync',renderSummary);
  form.addEventListener('input',()=>{status.textContent='';});
- form.addEventListener('submit',e=>{
-  e.preventDefault();if(!cart.length){status.textContent='Your bag is empty.';return;}
-  const f=Object.fromEntries(new FormData(form));
-  /* Demo order only: stored in this browser, no payment is taken. Replace with a server order + Razorpay before launch. */
-  const order={id:'RVN-'+Date.now().toString(36).toUpperCase(),placedAt:new Date().toISOString(),items:cart.map(i=>({...i})),subtotal:subtotal(),name:f.fullName.trim(),city:f.city.trim(),state:f.state,pin:f.pin};
-  try{localStorage.setItem('rivane-last-order',JSON.stringify(order));}catch{}
-  cart=[];save();location.href='confirmation-preview.html';
- });
+ form.addEventListener('submit',e=>{e.preventDefault();status.textContent='Checkout is not available yet. No order has been placed.';});
 }
-if(page==='confirmation'){
- let order=null;try{order=JSON.parse(localStorage.getItem('rivane-last-order')||'null');}catch{}
- const root=document.querySelector('#order-details');
- if(root&&order&&Array.isArray(order.items))root.innerHTML=`<div class="order-card"><p class="eyebrow">DEMO ORDER ${escapeHtml(order.id)}</p><p>Thank you, ${escapeHtml(order.name)}. Delivery to ${escapeHtml(order.city)}, ${escapeHtml(order.state)} ${escapeHtml(order.pin)}.</p>${order.items.filter(i=>findProduct(i.id)).map(i=>{const p=findProduct(i.id);return `<p class="order-line"><span>${p.name} · ${escapeHtml(i.size)} × ${Number(i.quantity)}</span><strong>${money(p.price*i.quantity)}</strong></p>`;}).join('')}<p class="order-line"><span>Items subtotal</span><strong>${money(Number(order.subtotal)||0)}</strong></p></div>`;
-}
+
 document.addEventListener('rivane:sync',()=>{rerender();renderCart();});
 const footerYear=document.querySelector('#year');if(footerYear)footerYear.textContent=new Date().getFullYear();save();renderCart();

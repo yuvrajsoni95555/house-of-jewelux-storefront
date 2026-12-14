@@ -1,8 +1,9 @@
 /* Shared navigation for secondary storefront pages; homepage uses equivalent drawers. Needs catalog.js. */
+const headerStyle=document.createElement('link');headerStyle.rel='stylesheet';headerStyle.href='shared-header.css?v=2';document.head.append(headerStyle);
 const header=document.querySelector('.page-header');
 if(header){
  const here=location.pathname.split('/').pop()||'index.html',cur=f=>f===here?' aria-current="page"':'';
- const links=`<a href="shop.html"${cur('shop.html')}>Shop</a><a href="jewellery.html"${cur('jewellery.html')}>Jewellery</a><a href="about.html"${cur('about.html')}>The RIVANE edit</a><a href="blog.html"${cur('blog.html')}>Journal</a>`;
+ const links=`<a href="index.html#new-arrivals">New arrivals</a><a href="jewellery.html"${cur('jewellery.html')}>Jewellery</a><a href="about.html"${cur('about.html')}>The RIVANE edit</a><a href="blog.html"${cur('blog.html')}>Journal</a>`;
  header.innerHTML=`<button class="shared-menu-button" type="button" aria-expanded="false" aria-controls="shared-mobile-nav" aria-label="Open menu">☰</button><a href="index.html" class="page-logo"><img src="assets/RIVANE-transparent.webp" alt="RIVANE home"></a><nav class="shared-nav" aria-label="Main navigation">${links}</nav><div class="shared-actions"><button type="button" id="shared-search-open" aria-label="Search products">⌕</button><button type="button" id="shared-wishlist-open" aria-label="View wishlist">♡ <span data-wishlist-count>0</span></button><a href="account.html" class="account-link" aria-label="My account"${cur('account.html')}>Account</a><a href="cart.html" class="bag-link"${cur('cart.html')}>Bag <span data-count>0</span></a></div><nav id="shared-mobile-nav" class="shared-mobile-nav" aria-label="Mobile navigation" hidden>${links}<a href="info.html?topic=contact">Contact</a></nav>`;
  const menu=header.querySelector('.shared-menu-button'),mobile=header.querySelector('#shared-mobile-nav');
  menu.addEventListener('click',()=>{mobile.hidden=!mobile.hidden;menu.setAttribute('aria-expanded',String(!mobile.hidden));});
@@ -11,10 +12,10 @@ if(header){
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
  const content=dialog.querySelector('.shared-dialog-content');
  header.querySelector('#shared-search-open').addEventListener('click',()=>{
-  content.innerHTML='<h2>Search the collection</h2><label for="shared-search">Product name or colour</label><input id="shared-search" type="search" autocomplete="off" placeholder="Try “black” or “polo”"><div class="shared-results" aria-live="polite"></div>';
+  content.innerHTML='<h2>Search the collection</h2><label for="shared-search">Product name or colour</label><input id="shared-search" type="search" autocomplete="off" placeholder="Try “earrings” or “bracelet”"><div class="shared-results" aria-live="polite"></div>';
   const input=content.querySelector('input'),results=content.querySelector('.shared-results');
-  input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();const hits=products.filter(p=>(p.name+' '+p.color).toLowerCase().includes(q));results.innerHTML=!q?'':hits.length?hits.map(p=>`<a href="product.html?id=${p.id}">${p.name} <span>${p.color} · ${money(p.price)}</span></a>`).join('')+`<a href="shop.html?q=${encodeURIComponent(q)}">See all results ↗</a>`:'<p>No results found.</p>';});
-  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&input.value.trim())location.href=`shop.html?q=${encodeURIComponent(input.value.trim())}`;});
+  input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();const jewels=[['radiant','Radiant Stud Earrings'],['duet','Duet Necklaces'],['serpent','Serpent Bracelet'],['facet','Facet Signet Ring'],['rose-weave','Rose Weave Bracelet'],['lion','Lion Brooch'],['canary','Canary Cufflinks']];const matched=jewels.filter(p=>p[1].toLowerCase().includes(q));const hits=products.filter(p=>(p.name+' '+p.color).toLowerCase().includes(q));results.innerHTML=!q?'':matched.length||hits.length?matched.map(p=>`<a href="jewellery.html?piece=${p[0]}">${p[1]} <span>Jewellery</span></a>`).join('')+hits.map(p=>`<a href="product.html?id=${p.id}">${p.name} <span>${p.color} · ${money(p.price)}</span></a>`).join('')+(hits.length?`<a href="shop.html?q=${encodeURIComponent(q)}">See clothing results ↗</a>`:''):'<p>No results found.</p>';});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&input.value.trim()){const first=results.querySelector('a');if(first)location.href=first.href;}});
   dialog.showModal();input.focus();
  });
  const renderWish=()=>{content.innerHTML='<h2>Saved pieces</h2><div class="shared-results">'+(wishlist.length?wishlist.map(findProduct).map(p=>`<p class="wish-row"><a href="product.html?id=${p.id}">${p.name}<span>${p.color} · ${money(p.price)}</span></a><button type="button" class="remove-button" data-unwish="${p.id}">Remove</button></p>`).join(''):'<p>No pieces saved yet.</p>')+'</div>';};

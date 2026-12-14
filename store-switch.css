@@ -1,0 +1,24 @@
+#main{position:relative}
+.store-switch-wrap{position:absolute;z-index:8;top:20px;left:0;right:0;display:flex;justify-content:center;align-items:center;padding:0 16px;pointer-events:none}
+.store-switch{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:3px;background:rgba(245,237,229,.24);border:1px solid rgba(255,255,255,.48);border-radius:999px;box-shadow:0 7px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%);pointer-events:auto}
+.store-switch::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#111;box-shadow:0 2px 5px #0002;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.store-switch:has(a:nth-child(2)[aria-current="page"])::before{transform:translateX(100%)}
+@media(prefers-reduced-motion:no-preference){
+ .store-switch::before{animation:store-to-men .4s cubic-bezier(.22,1,.36,1) both}
+ .store-switch:has(a:nth-child(2)[aria-current="page"])::before{animation:store-to-women .4s cubic-bezier(.22,1,.36,1) both}
+ @keyframes store-to-men{from{transform:translateX(100%)}to{transform:translateX(0)}}
+ @keyframes store-to-women{from{transform:translateX(0)}to{transform:translateX(100%)}}
+}
+.store-switch a{width:100px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;color:#fff;text-shadow:0 1px 4px #0009;text-decoration:none;font:600 10px/1 'DM Sans',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:color .25s,transform .25s}
+.store-switch a[aria-current="page"]{color:#fff}
+.store-switch a:not([aria-current]):hover{color:#fff;transform:translateY(-1px)}
+.store-switch a:active{transform:scale(.96)}
+.store-switch a:focus-visible{outline:2px solid #79553a;outline-offset:2px}
+.women-store{min-height:65vh;display:grid;place-items:center;padding:90px 24px;background:#f4eee7;text-align:center;color:#111}
+.women-store__inner{max-width:650px}
+body[data-page="women-store"] .store-switch{background:rgba(70,53,42,.35);border-color:rgba(255,255,255,.65)}
+.women-store .eyebrow{color:#75583e!important}
+.women-store h1{font-family:Georgia,serif!important;font-size:clamp(48px,7vw,92px)!important;font-weight:400!important;letter-spacing:-.04em!important;line-height:1!important;margin:0 0 24px}
+.women-store p:not(.eyebrow){font-size:16px;line-height:1.7;color:#51483f;margin:0 auto 30px}
+@media(max-width:480px){.store-switch-wrap{top:14px;padding:0 12px}.store-switch a{width:92px;min-height:32px}.women-store{min-height:60vh;padding:80px 20px}}
+@media(prefers-reduced-motion:reduce){.store-switch a,.store-switch::before{transition:none}}

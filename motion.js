@@ -32,7 +32,9 @@
  const io=new IntersectionObserver(entries=>{let n=0;entries.forEach(en=>{if(!en.isIntersecting)return;en.target.style.setProperty('--d',`${Math.min(n++,6)*80}ms`);en.target.classList.add('in');io.unobserve(en.target);});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
  function scan(scope){
   if(scope.nodeType!==1)return;
-  [scope,...scope.querySelectorAll('*')].forEach(el=>{
+  const selector=`${headings},${reveals}`;
+  const targets=scope.matches(selector)?[scope,...scope.querySelectorAll(selector)]:scope.querySelectorAll(selector);
+  targets.forEach(el=>{
    if(el.matches(headings))split(el);
    else if(el.matches(reveals)&&!el.classList.contains('reveal')){
     /* Re-rendered content already on screen (filters, wishlist toggles) appears at once instead of fading again. */
@@ -45,14 +47,13 @@
  new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(scan))).observe(document.body,{childList:true,subtree:true});
 
  /* Scroll progress and parallax, batched into one frame. */
- const bar=document.createElement('div');bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);
  const layers=[['.hero__object',.18,1]].flatMap(([sel,speed,scale])=>[...document.querySelectorAll(sel)].map(el=>{el.dataset.parallax='';el.style.setProperty('--ps',scale);return {el,speed};}));
  let ticking=false;
  function frame(){
-  ticking=false;const max=root.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  ticking=false;
   layers.forEach(({el,speed})=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.setProperty('--py',`${((r.top+r.height/2)-innerHeight/2)*-speed}px`);});
  }
- addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});frame();
+ if(layers.length){addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});frame();}
 
  /* Magnetic primary buttons on precise pointers. */
  if(matchMedia('(pointer: fine)').matches){

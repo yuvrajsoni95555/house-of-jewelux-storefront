@@ -25,14 +25,27 @@
   let changing = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Decode the campaign imagery ahead of time so a swipe does not wait for
-  // the next large image to load during the transition.
-  const imageCache = pieces.flatMap(piece => [piece.background, piece.product]).map(file => {
-    const image = new Image();
-    image.src = `assets/${file}`;
-    image.decode().catch(() => {});
-    return image;
-  });
+  // Only warm nearby slides after the first page load; don't compete with the hero.
+  const imageCache = new Map();
+  function prepare(i) {
+    if (!imageCache.has(i)) {
+      const ready = Promise.all([pieces[i].background, pieces[i].product].map(file => {
+        const image = new Image();
+        image.fetchPriority = 'low';
+        image.src = `assets/${file}`;
+        return image.decode().catch(() => {});
+      }));
+      imageCache.set(i, ready);
+    }
+    return imageCache.get(i);
+  }
+  function warmNeighbours(i) {
+    const run = () => { prepare((i + 1) % pieces.length); prepare((i + pieces.length - 1) % pieces.length); };
+    if ('requestIdleCallback' in window) requestIdleCallback(run, {timeout: 2500});
+    else setTimeout(run, 500);
+  }
+  if (document.readyState === 'complete') warmNeighbours(index);
+  else window.addEventListener('load', () => warmNeighbours(index), {once:true});
 
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -45,11 +58,13 @@
         const dir = pending.shift();
         index = (index + dir + pieces.length) % pieces.length;
         const piece = pieces[index];
+        const ready = prepare(index);
         if (!reducedMotion.matches) {
           section.style.setProperty('--slide-direction', dir);
           section.classList.add('is-changing');
           await delay(120);
         }
+        await Promise.race([ready, delay(1500)]);
         background.src = `assets/${piece.background}`;
         product.src = `assets/${piece.product}`;
         product.alt = piece.alt;
@@ -60,6 +75,7 @@
         count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(pieces.length).padStart(2, '0')}`;
         link.href = `product.html?id=${encodeURIComponent(piece.id)}`;
         section.classList.remove('is-changing');
+        warmNeighbours(index);
         if (!reducedMotion.matches) await delay(pending.length ? 100 : 180);
       }
     } finally {
