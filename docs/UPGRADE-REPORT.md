@@ -1,4 +1,4 @@
-# RIVANE luxury upgrade — working report
+# House of Jewelux luxury upgrade — working report
 
 Status: development only. No production deployment or live payment activation was performed. Baseline: cb13492; development branch: codex/rivane-luxury-upgrade.
 
@@ -18,7 +18,7 @@ Status: development only. No production deployment or live payment activation wa
 
 ## Reference research
 - Rolex: clear separation of craft, product and client service; use the discipline without claiming the same process or copying design. https://www.rolex.com/watchmaking/excellence-in-the-making
-- Bvlgari: product-type navigation and visible filters; RIVANE already has category, tone and search filters. https://www.bulgari.com/en-us/jewelry
+- Bvlgari: product-type navigation and visible filters; House of Jewelux already has category, tone and search filters. https://www.bulgari.com/en-us/jewelry
 - Van Cleef & Arpels: separates product categories, collections and customer services and offers an animation preference. https://www.vancleefarpels.com/us/en/collections/jewelry.html
 - Tiffany: groups its jewellery by category and collection. https://www.international.tiffany.com/jewelry/
 - Apple: focused product messages and clearly separated discovery actions. https://www.apple.com/

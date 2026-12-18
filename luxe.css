@@ -17,7 +17,7 @@ h1,h2{line-height:1!important}
 .site-header .logo{grid-column:2;grid-row:1}
 .site-header .primary-nav{grid-column:1;grid-row:1;justify-self:start;font:500 12px 'DM Sans'!important;letter-spacing:.06em!important}
 .site-header .header-actions{grid-column:3;grid-row:1;justify-self:end}
-.site-header .logo img,.site-header:not(.scrolled) .logo img{filter:brightness(0)!important;width:118px}
+.site-header .logo img,.site-header:not(.scrolled) .logo img{filter:brightness(0)!important;width:150px}
 .site-header .wish-button b,.site-header .bag-button b,.site-header:not(.scrolled) .wish-button b,.site-header:not(.scrolled) .bag-button b{background:var(--ink)!important;color:#fff!important}
 .page-header{background:var(--paper);border-bottom:1px solid var(--line)}
 

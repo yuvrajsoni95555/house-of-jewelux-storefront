@@ -16,9 +16,9 @@ if(where==='shop'||where==='jewellery'){
  const store=['silver','gold'].includes(params.get('store'))?params.get('store'):'';
  const collection=['men','women'].includes(params.get('collection'))?params.get('collection'):'';
  const stock=products.filter(p=>(!collection||p.collection===collection)&&(!store||(p.color==='Silver tone')===(store==='silver')));
- if(collection){const title=collection==='men'?'Men’s collection':'Women’s collection';document.title=title+' | RIVANE';document.querySelector('#store-title').textContent=title;}
+ if(collection){const title=collection==='men'?'Men’s collection':'Women’s collection';document.title=title+' | House of Jewelux';document.querySelector('#store-title').textContent=title;}
  const kinds=[...new Set(stock.map(p=>p.kind).filter(Boolean))];
- if(store){const name=store==='silver'?'Silver store':'Gold store';document.title=name+' | RIVANE';document.querySelector('#store-title').textContent=name;
+ if(store){const name=store==='silver'?'Silver store':'Gold store';document.title=name+' | House of Jewelux';document.querySelector('#store-title').textContent=name;
   document.querySelector(`.stores a[href$="${store}"]`)?.setAttribute('aria-current','page');}
  const search=document.querySelector('#page-search'),sort=document.querySelector('#page-sort'),tone=document.querySelector('#tone'),chips=document.querySelector('#kinds');
  let kind=kinds.includes(params.get('kind'))?params.get('kind'):'';
@@ -44,10 +44,10 @@ if(where==='shop'||where==='jewellery'){
 if(where==='product'){
  const root=document.querySelector('#product-page'),p=findProduct(params.get('id'));
  if(!p){root.innerHTML='<h1 class="title">Piece not found.</h1><a href="jewellery.html#shop-collection">Back to the collection</a>';return;}
- document.title=`${p.name} | RIVANE`;document.querySelector('meta[name=description]').content=p.description;rememberViewed(p.id);
+ document.title=`${p.name} | House of Jewelux`;document.querySelector('meta[name=description]').content=p.description;rememberViewed(p.id);
  const canonicalUrl=new URL('product.html?id='+encodeURIComponent(p.id),location.href).href;
  let canonical=document.querySelector('link[rel=canonical]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=canonicalUrl;
- const schema=document.createElement('script');schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description,image:new URL(p.image,location.href).href,url:canonicalUrl,brand:{'@type':'Brand',name:'RIVANE'}}).replace(/</g,'\\u003c');document.head.append(schema);
+ const schema=document.createElement('script');schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description,image:new URL(p.image,location.href).href,url:canonicalUrl,brand:{'@type':'Brand',name:'House of Jewelux'}}).replace(/</g,'\\u003c');document.head.append(schema);
  const ring=p.kind==='Rings',sizeList=ring?sizes.slice(1):[sizes[0]];
  const specifications=[['SKU',p.sku],['Classification',p.classification==='fine'?'Fine jewellery':p.classification==='fashion'?'Fashion jewellery':''],['Metal',p.metalType],['Metal purity',p.metalPurity],['Gemstones',p.gemstone],['Weight',p.weight],['Dimensions',p.dimensions],['Sizes',p.availableSizes],['Variants',p.variants],['Certification',p.certification]].filter(([,value])=>value);
  const specs=specifications.length?`<dl>${specifications.map(([label,value])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>`:'<p>Metal, plating and stone details are confirmed on enquiry.</p>';

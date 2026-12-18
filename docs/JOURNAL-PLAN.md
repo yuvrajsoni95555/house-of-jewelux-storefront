@@ -1,4 +1,4 @@
-# RIVANE Journal — 90-day editorial plan (draft)
+# House of Jewelux Journal — 90-day editorial plan (draft)
 
 Publish only after product and business facts are verified. No article should imply a gemstone, metal, manufacturing method or certification that has not been confirmed.
 

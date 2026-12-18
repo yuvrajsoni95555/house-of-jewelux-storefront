@@ -1,4 +1,4 @@
-/* RIVANE admin: products, blog, SEO and settings. Talks to server.mjs; every save rewrites the site's public files. */
+/* House of Jewelux admin: products, blog, SEO and settings. Talks to server.mjs; every save rewrites the site's public files. */
 const view=document.querySelector('#view'),esc=v=>escapeHtml(v??'');
 let content=null,images=[],tab='overview',editing=null;
 
@@ -64,7 +64,7 @@ function productForm(p){
  <div class="actions"><button data-save>Save product</button><button type="button" class="ghost" data-back>Cancel</button></div></form>`;
 }
 function blogView(){
- if(editing!==null)return postForm(editing==='new'?{slug:'',title:'',excerpt:'',author:'RIVANE Studio',date:new Date().toISOString().slice(0,10),tags:[],cover:'',body:'',seoTitle:'',seoDescription:'',published:false}:content.posts.find(p=>p.slug===editing));
+ if(editing!==null)return postForm(editing==='new'?{slug:'',title:'',excerpt:'',author:'House of Jewelux Studio',date:new Date().toISOString().slice(0,10),tags:[],cover:'',body:'',seoTitle:'',seoDescription:'',published:false}:content.posts.find(p=>p.slug===editing));
  return `<header class="view-head"><div><p class="kicker">JOURNAL</p><h1>Blog</h1></div><button type="button" data-new="post">+ New post</button></header>
  ${list(content.posts,p=>`<button type="button" class="row" data-edit="${p.slug}"><img src="${esc(p.cover)||'data:,'}" alt=""><span><strong>${esc(p.title)}</strong><small>${formatDate(p.date)} · ${p.tags.map(esc).join(', ')||'No tags'}</small></span><span>${readingTime(p)} min</span><span class="badge ${p.published?'on':''}">${p.published?'Published':'Draft'}</span></button>`,'No posts yet. Write your first story.')}`;
 }
@@ -97,7 +97,7 @@ function settingsView(){
  return `<header class="view-head"><div><p class="kicker">STORE</p><h1>Settings</h1></div></header>
  <form class="editor" data-form="settings"><p class="form-error" role="alert"></p>
  <section class="card"><h2>Announcement bar</h2>${field('Text at the top of the home page','announcement',s.announcement,{max:120,help:'Leave empty to hide it.'})}</section>
- <section class="card"><h2>Contact</h2><div class="grid2">${field('Phone','phone',s.phone,{type:'tel',max:30,help:'Shown in the footer, contact and policy pages.'})}${field('Support email','email',s.email,{type:'email',max:120,help:'Leave empty to show “Email coming soon”.'})}</div></section>
+ <section class="card"><h2>Contact</h2><div class="grid2">${field('Phone','phone',s.phone,{type:'tel',max:30,help:'Shown in the footer, contact and policy pages.'})}${field('Support email','email',s.email,{type:'email',max:120,help:'Leave empty to show “Email coming soon”.'})}${field("Address","address",s.address,{max:200,help:"Shown in the footer and contact page."})}</div></section>
  <div class="actions"><button data-save>Save settings</button></div></form>`;
 }
 const VIEWS={overview,products:productsView,blog:blogView,seo:seoView,settings:settingsView};
@@ -113,7 +113,7 @@ function refreshLive(){
  view.querySelectorAll('[data-count-for]').forEach(c=>{const el=view.querySelector(`[name="${c.dataset.countFor}"]`);const n=el.value.length,max=+c.dataset.max;c.textContent=`${n}/${max}`;c.classList.toggle('warn',n>max*.9);});
  const body=view.querySelector('[data-body]');if(body)view.querySelector('[data-preview]').innerHTML=renderPostBody(body.value)||'<p class="muted">Start writing to see the preview.</p>';
  const f=view.querySelector('form[data-form="post"]');
- if(f){const v=n=>f.elements[n].value.trim();view.querySelector('[data-snippet]').innerHTML=snippet(v('seoTitle')||`${v('title')} | RIVANE Journal`,v('seoDescription')||v('excerpt'),`${siteBase()} › blog-post.html?slug=${v('slug')}`);}
+ if(f){const v=n=>f.elements[n].value.trim();view.querySelector('[data-snippet]').innerHTML=snippet(v('seoTitle')||`${v('title')} | House of Jewelux Journal`,v('seoDescription')||v('excerpt'),`${siteBase()} › blog-post.html?slug=${v('slug')}`);}
  view.querySelectorAll('[data-snippet]:not(:empty), [data-snippet]').forEach(el=>{const k=el.dataset.snippet;if(!k)return;const sf=view.querySelector('form[data-form="seo"]');el.innerHTML=snippet(sf.elements['title_'+k].value,sf.elements['desc_'+k].value,`${siteBase()} › ${PAGE_LABELS[k][1]}`);});
  view.querySelectorAll('.picker').forEach(p=>{const v=p.querySelector('input[name]').value.trim();p.querySelector('.picker-preview').src=v||'data:,';});
 }
@@ -167,7 +167,7 @@ view.addEventListener('submit',async e=>{
   for(const k of Object.keys(PAGE_LABELS))next.seo.pages[k]={title:v('title_'+k),description:v('desc_'+k)};
   ok=await saveContent(next,'SEO saved');
  }
- if(kind==='settings'){Object.assign(next.settings,{announcement:v('announcement'),phone:v('phone'),email:v('email')});ok=await saveContent(next,'Settings saved');}
+ if(kind==='settings'){Object.assign(next.settings,{announcement:v('announcement'),phone:v("phone"),email:v("email"),address:v("address")});ok=await saveContent(next,'Settings saved');}
  if(ok)render();
 });
 document.querySelector('#login-form').addEventListener('submit',async e=>{

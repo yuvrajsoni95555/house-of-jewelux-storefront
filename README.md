@@ -1,4 +1,4 @@
-# RIVANE jewellery storefront
+# House of Jewelux jewellery storefront
 
 Static jewellery site (GitHub Pages or Vercel). No build step.
 

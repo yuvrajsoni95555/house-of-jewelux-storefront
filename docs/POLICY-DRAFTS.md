@@ -1,4 +1,4 @@
-# RIVANE policy working drafts — owner and legal review required
+# House of Jewelux policy working drafts — owner and legal review required
 
 These notes are incomplete and are not approved policies. Do not publish them as final terms. Replace bracketed items only with verified business information.
 

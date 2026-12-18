@@ -1,4 +1,4 @@
-# RIVANE audit and upgrade checkpoint
+# House of Jewelux audit and upgrade checkpoint
 
 Date: 14 December 2026. Development branch: `codex/rivane-luxury-upgrade`. The live GitHub Pages source was checked at commit `cb13492` before this work. No production deployment or live payment activation has been performed.
 

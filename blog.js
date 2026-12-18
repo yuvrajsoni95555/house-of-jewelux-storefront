@@ -1,4 +1,4 @@
-/* The RIVANE Journal: post cards, the journal list and single post pages. Needs catalog.js (posts, escapeHtml).
+/* The House of Jewelux Journal: post cards, the journal list and single post pages. Needs catalog.js (posts, escapeHtml).
    Post bodies use a small safe format: blank line = new paragraph, "## " heading, "### " subheading,
    "- " list item, **bold**, [text](link). All other text is escaped, so no HTML can be injected. */
 const formatDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
@@ -46,7 +46,7 @@ const postCard=p=>`<article class="post-card"><a href="blog-post.html?slug=${p.s
  if(where==='post'){
   const root=document.querySelector('#post'),p=posts.find(x=>x.slug===params.get('slug'));
   if(!p){root.innerHTML='<div class="page-intro"><h1>STORY NOT FOUND.</h1><a href="blog.html">Back to the journal ↗</a></div>';return;}
-  const title=p.seoTitle||`${p.title} | RIVANE Journal`,description=p.seoDescription||p.excerpt;
+  const title=p.seoTitle||`${p.title} | House of Jewelux Journal`,description=p.seoDescription||p.excerpt;
   document.title=title;
   const meta=(sel,make,val)=>{let el=document.querySelector(sel);if(!el){el=document.createElement('meta');make(el);document.head.append(el);}el.setAttribute('content',val);};
   meta('meta[name=description]',el=>el.name='description',description);
@@ -54,10 +54,10 @@ const postCard=p=>`<article class="post-card"><a href="blog-post.html?slug=${p.s
   meta('meta[property="og:description"]',el=>el.setAttribute('property','og:description'),description);
   if(p.cover)meta('meta[property="og:image"]',el=>el.setAttribute('property','og:image'),new URL(p.cover,location.href).href);
   const ld=document.createElement('script');ld.type='application/ld+json';
-  ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description,datePublished:p.date,author:{'@type':'Organization',name:p.author||'RIVANE'},publisher:{'@type':'Organization',name:'RIVANE'},image:p.cover?new URL(p.cover,location.href).href:undefined,mainEntityOfPage:location.href}).replace(/</g,'\\u003c');
+  ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description,datePublished:p.date,author:{'@type':'Organization',name:p.author||'House of Jewelux'},publisher:{'@type':'Organization',name:'House of Jewelux'},image:p.cover?new URL(p.cover,location.href).href:undefined,mainEntityOfPage:location.href}).replace(/</g,'\\u003c');
   document.head.append(ld);
   const more=posts.filter(x=>x.slug!==p.slug).slice(0,3);
-  root.innerHTML=`<p class="eyebrow"><a href="blog.html">JOURNAL</a>${p.tags.map(t=>` / <a href="blog.html?tag=${encodeURIComponent(t)}">${t.toUpperCase()}</a>`).join('')}</p><h1>${p.title}</h1><p class="post-byline">${p.author?`${p.author} · `:''}${formatDate(p.date)} · ${readingTime(p)} min read</p>${p.cover?`<figure class="post-hero"><img src="${p.cover}" alt="" fetchpriority="high" decoding="async"></figure>`:''}<div class="post-layout"><article class="post-body">${p.excerpt?`<p class="post-lede">${p.excerpt}</p>`:''}${renderPostBody(p.body)}</article><aside class="post-aside"><p class="eyebrow">SHOP THE LOOK</p><p>Find the pieces from this story in the RIVANE collection.</p><a class="button button--dark" href="shop.html">Shop the collection <span>↗</span></a><button type="button" class="guide-link" id="post-share">Share this story ↗</button></aside></div>${more.length?`<section class="related"><h2 class="eyebrow">MORE FROM THE JOURNAL</h2><div class="journal-grid">${more.map(postCard).join('')}</div></section>`:''}`;
+  root.innerHTML=`<p class="eyebrow"><a href="blog.html">JOURNAL</a>${p.tags.map(t=>` / <a href="blog.html?tag=${encodeURIComponent(t)}">${t.toUpperCase()}</a>`).join('')}</p><h1>${p.title}</h1><p class="post-byline">${p.author?`${p.author} · `:''}${formatDate(p.date)} · ${readingTime(p)} min read</p>${p.cover?`<figure class="post-hero"><img src="${p.cover}" alt="" fetchpriority="high" decoding="async"></figure>`:''}<div class="post-layout"><article class="post-body">${p.excerpt?`<p class="post-lede">${p.excerpt}</p>`:''}${renderPostBody(p.body)}</article><aside class="post-aside"><p class="eyebrow">SHOP THE LOOK</p><p>Find the pieces from this story in the House of Jewelux collection.</p><a class="button button--dark" href="shop.html">Shop the collection <span>↗</span></a><button type="button" class="guide-link" id="post-share">Share this story ↗</button></aside></div>${more.length?`<section class="related"><h2 class="eyebrow">MORE FROM THE JOURNAL</h2><div class="journal-grid">${more.map(postCard).join('')}</div></section>`:''}`;
   document.querySelector('#post-share').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title,url:location.href});else{await navigator.clipboard.writeText(location.href);toast('Link copied');}}catch(err){if(err.name!=='AbortError')toast('Could not share this link');}});
  }
 })();

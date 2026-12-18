@@ -55,4 +55,4 @@ http.createServer(async(req,res)=>{
  if(!publicFile(name)){res.writeHead(404);return res.end('Not found');}
  try{const body=await readFile(path.join(root,name));res.writeHead(200,{'Content-Type':types[path.extname(name)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:body);}
  catch{res.writeHead(404);res.end('Not found');}
-}).listen(port,'127.0.0.1',()=>console.log(`RIVANE local site: ${origin}/  admin: ${origin}/admin`));
+}).listen(port,'127.0.0.1',()=>console.log(`House of Jewelux local site: ${origin}/  admin: ${origin}/admin`));

@@ -48,7 +48,7 @@ window.addEventListener('storage',e=>{if(e.key==='rivane-cart'||e.key==='rivane-
 /* Contact details and announcement from the admin Settings tab. */
 const telHref=settings.phone?'tel:'+settings.phone.replace(/[^+\d]/g,''):'';
 function applySettings(){
- document.querySelectorAll('[data-site-contact]').forEach(el=>{el.innerHTML=(settings.phone?`<a href="${telHref}">${escapeHtml(settings.phone)}</a><br>`:'')+(settings.email?`<a href="mailto:${escapeHtml(settings.email)}">${escapeHtml(settings.email)}</a>`:'Email coming soon.');});
+ document.querySelectorAll('[data-site-contact]').forEach(el=>{el.innerHTML=(settings.phone?`<a href="${telHref}">${escapeHtml(settings.phone)}</a><br>`:'')+(settings.address?`${escapeHtml(settings.address)}<br>`:"")+(settings.email?`<a href="mailto:${escapeHtml(settings.email)}">${escapeHtml(settings.email)}</a>`:'Email coming soon.');});
  document.querySelectorAll('[data-site-phone]').forEach(el=>{if(!settings.phone){el.hidden=true;return;}el.href=telHref;el.textContent=(el.dataset.prefix||'')+settings.phone;});
  document.querySelectorAll('[data-site-announcement]').forEach(el=>{el.textContent=settings.announcement||'';el.hidden=!settings.announcement;});
 }

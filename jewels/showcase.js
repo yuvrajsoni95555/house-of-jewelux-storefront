@@ -32,7 +32,7 @@ function mountHero(hero, initial, listen, motion, signal) {
    get('.feature-word').textContent = p.word;
    art.alt = p.name;
    art.src = p.src;
-   label.textContent = 'The Rivane Edit / ' + number(i);
+   label.textContent = 'The House of Jewelux Edit / ' + number(i);
    title.textContent = p.name;
    get('.feature-body').textContent = p.desc;
    link.href = p.link;
@@ -170,7 +170,7 @@ class RivaneJewels extends HTMLElement{
    const requested=new URLSearchParams(location.search).get('piece');
    const piece=collection.find(p=>p.slug===requested);
    const details=`
-     <div class="detail-header"><span class="micro">RIVANE &nbsp; / &nbsp; A closer look</span>${piece ? `<a class="return micro" href="jewellery.html#${piece.slug}">← Back to the edit</a>` : '<button type="button" class="close" aria-label="Close details">×</button>'}</div>
+     <div class="detail-header"><span class="micro">House of Jewelux &nbsp; / &nbsp; A closer look</span>${piece ? `<a class="return micro" href="jewellery.html#${piece.slug}">← Back to the edit</a>` : '<button type="button" class="close" aria-label="Close details">×</button>'}</div>
      <div class="focus">
       <button class="zoom" type="button" aria-label="Zoom image" aria-pressed="false"><img alt=""></button>
       <div class="detail-copy">
@@ -210,7 +210,7 @@ class RivaneJewels extends HTMLElement{
      <button type="button" class="back">Back to top <span aria-hidden="true">↑</span></button>
     </section>
     <slot name="shop"></slot>
-    <div class="track" role="region" aria-label="The RIVANE jewellery edit">
+    <div class="track" role="region" aria-label="The House of Jewelux jewellery edit">
       <div class="stage">
        ${collection.map((p,i)=>`<section class="scene ${p.slug}" aria-label="${p.name}, piece ${i+1} of ${N}" style="opacity:${i?0:1}" ${i?'inert aria-hidden="true"':''}>
           <img class="room" alt="" draggable="false" src="${p.room}" fetchpriority="${i?'low':'high'}">
@@ -218,7 +218,7 @@ class RivaneJewels extends HTMLElement{
           <img class="piece" src="${p.src}" alt="${p.name}" draggable="false" fetchpriority="${i?'low':'high'}">
           <div class="count micro">${number(i)} <span>/ ${total}</span></div>
           <div class="copy">
-           <p class="kicker">The Rivane Edit / ${number(i)}</p>
+           <p class="kicker">The House of Jewelux Edit / ${number(i)}</p>
            <h2>${p.name}</h2>
            <p class="desc">${p.desc}</p>
            <button type="button" class="discover" data-detail="${i}" aria-label="Discover ${p.name}">Discover <span class="arrow" aria-hidden="true">↗</span></button>
@@ -272,7 +272,7 @@ class RivaneJewels extends HTMLElement{
     const r=zoom.getBoundingClientRect();zoom.style.setProperty('--origin',((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%');
    });
    if(piece){
-     document.title=piece.name+' | RIVANE';
+     document.title=piece.name+' | House of Jewelux';
      populate(collection.indexOf(piece));
      return;
    }

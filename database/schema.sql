@@ -1,4 +1,4 @@
--- RIVANE PostgreSQL foundation. Monetary amounts are stored in paise (integer).
+-- House of Jewelux PostgreSQL foundation. Monetary amounts are stored in paise (integer).
 CREATE EXTENSION IF NOT EXISTS citext;
 CREATE TYPE order_status AS ENUM ('pending_payment','payment_failed','confirmed','processing','packed','shipped','out_for_delivery','delivered','cancelled','return_requested','return_approved','returned','refund_pending','refunded','return_to_origin');
 CREATE TYPE payment_status AS ENUM ('pending','authorized','paid','failed','refunded');

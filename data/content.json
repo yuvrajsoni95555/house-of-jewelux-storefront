@@ -2,26 +2,27 @@
  "settings": {
   "siteUrl": "",
   "announcement": "3-day returns on unused pieces",
-  "phone": "+91 78508 40931",
-  "email": "",
+  "phone": "+91 63770 61020",
+  "address": "305, Mangla Marg, Bada Akhada, Krishna Nagar, Brahampuri, Jaipur, Rajasthan 302002",
+  "email": "info@houseofjewelux.com",
   "ogImage": "jewels/08-radiant-room.webp"
  },
  "seo": {
   "pages": {
    "home": {
-    "title": "RIVANE | Jewellery, everyday elevated",
-    "description": "Earrings, necklaces, bracelets, rings, brooches and cufflinks from the RIVANE jewellery edit."
+    "title": "House of Jewelux | Jewellery, everyday elevated",
+    "description": "Earrings, necklaces, bracelets, rings, brooches and cufflinks from the House of Jewelux jewellery edit."
    },
    "shop": {
-    "title": "Shop jewellery | RIVANE",
-    "description": "Browse the RIVANE jewellery collection by category and metal tone."
+    "title": "Shop jewellery | House of Jewelux",
+    "description": "Browse the House of Jewelux jewellery collection by category and metal tone."
    },
    "about": {
-    "title": "The RIVANE Edit | RIVANE",
-    "description": "Explore the RIVANE Edit: jewellery, considered details and pieces for every day."
+    "title": "The House of Jewelux Edit | House of Jewelux",
+    "description": "Explore the House of Jewelux Edit: jewellery, considered details and pieces for every day."
    },
    "blog": {
-    "title": "The Journal: jewellery styling and care | RIVANE",
+    "title": "The Journal: jewellery styling and care | House of Jewelux",
     "description": "Guides to wearing, sizing and caring for jewellery."
    }
   }
@@ -145,7 +146,7 @@
    "slug": "jewellery-care-basics",
    "title": "Jewellery care: five habits that keep shine",
    "excerpt": "Small habits protect finishes, stones and clasps.",
-   "author": "RIVANE Studio",
+   "author": "House of Jewelux Studio",
    "date": "2026-12-14",
    "tags": [
     "Care"
@@ -160,7 +161,7 @@
    "slug": "ring-size-at-home",
    "title": "How to measure your ring size at home",
    "excerpt": "A strip of paper and a ruler give a useful first estimate.",
-   "author": "RIVANE Studio",
+   "author": "House of Jewelux Studio",
    "date": "2026-12-09",
    "tags": [
     "Sizing",
@@ -176,7 +177,7 @@
    "slug": "one-statement-piece",
    "title": "Styling with one statement piece",
    "excerpt": "Let a single piece lead and keep everything else quiet.",
-   "author": "RIVANE Studio",
+   "author": "House of Jewelux Studio",
    "date": "2026-12-02",
    "tags": [
     "Styling"
