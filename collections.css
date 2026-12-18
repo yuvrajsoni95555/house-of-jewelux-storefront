@@ -3,3 +3,5 @@
 .collection-selector a:hover,.collection-selector a:focus-visible{background:#111;border-color:#111;color:#fff}
 @media(max-width:480px){.collection-selector{gap:8px}.collection-selector a{flex:1;min-width:0;gap:8px;justify-content:center;padding:10px 8px;font-size:10px;letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){.collection-selector a{transition:none}}
+
+.collection-selector a[hidden]{display:none}

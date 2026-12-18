@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const load=(stored,withPrice=false)=>{
  const store=new Map(Object.entries(stored));
- const products=JSON.parse(readFileSync('data/content.json','utf8')).products;if(withPrice)products[0].price=1000;
+ const products=JSON.parse(readFileSync('data/content.json','utf8')).products;products.find(product=>product.id==='radiant').price=withPrice?1000:0;
  const ctx={localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},document:{querySelectorAll:()=>[],dispatchEvent(){}},window:{addEventListener(){},RIVANE:{products,settings:{}}},CustomEvent:class{},Event:class{},Intl};
  vm.createContext(ctx);vm.runInContext(readFileSync('catalog.js','utf8')+';this.api={addItem,changeQuantity,toggleWishlist,subtotal,cartCount,get cart(){return cart},get wishlist(){return wishlist}}',ctx);
  return {api:ctx.api,store};

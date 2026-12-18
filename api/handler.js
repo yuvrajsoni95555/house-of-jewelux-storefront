@@ -1,5 +1,6 @@
-import { get } from '@vercel/blob';
+import { get, put } from '@vercel/blob';
 import { createAdmin } from '../lib/admin.mjs';
+import { checkout, sendOrderEmail } from '../lib/checkout.mjs';
 
 // Vercel entry for /api/*, /data/site.js, /robots.txt, /sitemap.xml and /media/* (see vercel.json).
 // Content and uploaded images live in the project's private Blob store.
@@ -12,6 +13,16 @@ let handle;
 export default async function handler(req,res){
  handle??=createAdmin({store,auth:process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?{publishableKey:process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}:null});
  const route=new URL(req.url,'http://x').searchParams.get('route')||'';
+ if(route==='checkout'){
+  const readOrder=async key=>{const data=await read('orders/'+key+'.json');return data?JSON.parse(data):null;};
+  const createOrder=async(key,order)=>{
+   try{await put('orders/'+key+'.json',JSON.stringify(order),{access:'private',addRandomSuffix:false,allowOverwrite:false,contentType:'application/json'});return order;}
+   catch(error){const existing=await readOrder(key);if(existing)return existing;throw error;}
+  };
+  return checkout(req,res,{store:{loadContent:store.loadContent,readOrder,createOrder},sendMail:sendOrderEmail,
+    config:{enabled:process.env.CHECKOUT_REQUESTS_ENABLED==='true',origin:'https://houseofjewelux.com',
+      sender:process.env.ORDER_EMAIL_FROM,mailKey:process.env.RESEND_API_KEY}});
+ }
  // The retired owner panel has no public login or write endpoints.
  if(!['site.js','robots.txt','sitemap.xml'].includes(route) && !route.startsWith('media/')){
   res.statusCode=404;
