@@ -125,11 +125,22 @@ function mountHero(hero, initial, listen, motion, signal) {
    play();
  }
  const step = dir => show(wrap(target+dir),dir);
- // Only the homepage hero advances automatically; pause for interaction and accessibility.
+ // Pause autoplay for the product image and the product link only.
  if(hero.getRootNode().host?.hasAttribute('hero-only')) {
+   let productHovered=false, openingPiece=false;
+   art.style.pointerEvents='auto';
+   listen(art,'pointerenter',event=>{if(event.pointerType==='mouse')productHovered=true});
+   listen(art,'pointerleave',()=>{productHovered=false});
+   listen(art,'pointercancel',()=>{productHovered=false});
+   listen(link,'click',event=>{
+     if(!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)openingPiece=true;
+   });
+   listen(window,'pageshow',()=>{openingPiece=false;productHovered=false});
    const timer=setInterval(()=>{
      const rect=hero.getBoundingClientRect();
-     if(!motion.matches && !document.hidden && !hero.matches(':focus-within') && rect.bottom>0 && rect.top<innerHeight && !moving) step(1);
+     if(motion.matches || document.hidden || productHovered || openingPiece || moving)return;
+     if(link.matches(':focus-visible'))return;
+     if(rect.bottom>0 && rect.top<innerHeight)step(1);
    },3000);
    signal.addEventListener('abort',()=>clearInterval(timer),{once:true});
  }

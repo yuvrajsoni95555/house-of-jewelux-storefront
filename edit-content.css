@@ -14,3 +14,33 @@ html body .edit-intro h1 em:not(#a):not(#b),html body .edit-manifesto h2 em:not(
 @media(max-width:760px){.edit-intro,.edit-manifesto,.edit-care{grid-template-columns:1fr}.edit-intro{gap:35px;padding-block:70px}.edit-intro h1{font-size:clamp(44px,11vw,68px)}.edit-intro .edit-kicker{margin-bottom:22px}.edit-manifesto__art{min-height:340px}.edit-manifesto__art img{height:clamp(270px,75vw,370px)}.edit-manifesto__copy{padding:50px 24px 60px}.edit-selection__head{align-items:start;flex-direction:column}.edit-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.edit-care__links{gap:18px}}
 @media(max-width:360px){.edit-intro h1{font-size:42px}.edit-card h3{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.edit-card__art img{transition:none}.edit-card:hover .edit-card__art img{transform:none}}
+
+.edit-owner {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 460px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(28px, 7vw, 110px);
+  padding: clamp(44px, 7vw, 100px) clamp(22px, 6vw, 100px);
+  background: #f6f3ee;
+  color: #151515;
+}
+.edit-owner__portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html body .edit-owner h2:not(#a):not(#b) {
+  font: 400 clamp(42px, 5vw, 72px)/1.05 Georgia, 'Times New Roman', serif !important;
+  letter-spacing: -.04em !important;
+  margin: 14px 0 24px;
+}
+.edit-owner__copy p:not(.edit-kicker) {
+  max-width: 46ch;
+  color: #555;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.75;
+}
+@media (max-width: 700px) {
+  .edit-owner { grid-template-columns: minmax(0, 460px); }
+}
