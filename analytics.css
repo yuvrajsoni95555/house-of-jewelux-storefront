@@ -1,0 +1,34 @@
+.analytics-preferences {
+  position: relative;
+  padding: .75rem 1rem;
+  font: 400 .875rem/1.5 system-ui, sans-serif;
+}
+
+.analytics-settings,
+.analytics-choices button {
+  padding: .45rem .65rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  background: #fff;
+  color: #211a19;
+  font: inherit;
+  cursor: pointer;
+}
+
+.analytics-choices {
+  position: fixed;
+  z-index: 1100;
+  inset: auto 1rem 1rem;
+  margin-inline: auto;
+  max-width: 32rem;
+  padding: 1rem;
+  border: 1px solid #a7968b;
+  border-radius: .5rem;
+  background: #fff;
+  color: #211a19;
+  box-shadow: 0 .25rem 1rem #211a1926;
+}
+
+.analytics-choices a { color: inherit; text-decoration: underline; }
+.analytics-choices p { margin: 0 0 .5rem; }
+.analytics-choices button { margin: .75rem .5rem 0 0; }

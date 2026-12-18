@@ -32,6 +32,35 @@ const postCard=p=>`<article class="post-card"><a href="blog-post.html?slug=${p.s
  if(home){if(posts.length)home.innerHTML=posts.slice(0,3).map(postCard).join('');else home.closest('section').hidden=true;}
 
  if(where==='blog'){
+  const trendsButton = document.getElementById('load-journal-trends');
+  trendsButton?.addEventListener('click', () => {
+    trendsButton.disabled = true;
+    const loader = document.createElement('script');
+    loader.src = 'https://ssl.gstatic.com/trends_nrtr/4699_RC01/embed_loader.js';
+    loader.addEventListener('load', () => {
+      window.trends.embed.renderExploreWidgetTo(
+        document.getElementById('journal-trends'),
+        'TIMESERIES',
+        {
+          comparisonItem: [
+            { keyword: 'silver ring', geo: 'IN', time: 'today 12-m' },
+            { keyword: 'silver pendant', geo: 'IN', time: 'today 12-m' },
+          ],
+          category: 0,
+          property: '',
+        },
+        { exploreQuery: 'geo=IN&q=silver%20ring,silver%20pendant', width: '100%' },
+      );
+      trendsButton.remove();
+    }, { once: true });
+    loader.addEventListener('error', () => {
+      trendsButton.disabled = false;
+      trendsButton.textContent = 'Retry Google Trends chart';
+      loader.remove();
+    }, { once: true });
+    document.head.append(loader);
+  });
+
   const tags=['All',...new Set(posts.flatMap(p=>p.tags))],bar=document.querySelector('#journal-tags'),grid=document.querySelector('#journal-list');
   let tag=tags.includes(params.get('tag'))?params.get('tag'):'All';
   const render=()=>{
