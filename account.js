@@ -4,7 +4,7 @@ function loadClerk(){
  const key=site.auth?.publishableKey||'pk_test_aGFwcHktYWRkZXItMzkzMC5jbGVyay5hY2NvdW50cy5kZXYk';
  const frontendApi=atob(key.split('_')[2]).replace(/\$$/,''); // the key encodes Clerk's frontend API host
  const add=(src,attrs={})=>new Promise((ok,bad)=>{const s=Object.assign(document.createElement('script'),{src,crossOrigin:'anonymous',onload:ok,onerror:bad});Object.entries(attrs).forEach(([k,v])=>s.setAttribute(k,v));document.head.append(s);});
- const here=new URL('account.html',location.href).href; // relative, so it also works under /rivane-storefront/ on GitHub Pages
+ const here=new URL('account.html',location.href).href; // relative, so it also works under /house-of-jewelux-storefront/ on GitHub Pages
  return add(`https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js`)
   .then(()=>add(`https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`,{'data-clerk-publishable-key':key}))
   .then(()=>window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},signInUrl:here,signUpUrl:here+'#sign-up',signInFallbackRedirectUrl:here,signUpFallbackRedirectUrl:here,afterSignOutUrl:here,
