@@ -181,7 +181,10 @@ class RivaneJewels extends HTMLElement{
       </div>
      </div>
    `;
-   root.innerHTML=style+(piece ? `<section class="product-view" aria-labelledby="product-title">${details}</section>` : `
+   const waitForStyles = !preview && !piece && this.hasAttribute('hero-only');
+   this.toggleAttribute('data-styles-pending', waitForStyles);
+   const loadingStyle = waitForStyles ? '<style>:host([data-styles-pending]) > :is(section,slot,.track,dialog){display:none}</style>' : '';
+   root.innerHTML=loadingStyle+style+(piece ? `<section class="product-view" aria-labelledby="product-title">${details}</section>` : `
     <section class="feature" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured jewellery" aria-describedby="gestures">
      <p class="sr" id="gestures">Swipe, drag or use the left and right arrow keys to change pieces.</p>
      <div class="feature-room"></div><div class="feature-room feature-next"></div>
@@ -230,6 +233,12 @@ class RivaneJewels extends HTMLElement{
       </div>
     </div>
     <dialog aria-labelledby="product-title">${details}</dialog>`);
+   if(waitForStyles){
+     const stylesheet=find('link[rel="stylesheet"]');
+     const showHero=()=>this.removeAttribute('data-styles-pending');
+     listen(stylesheet,'load',showHero,{once:true});
+     listen(stylesheet,'error',showHero,{once:true});
+   }
    this.dialog=find('dialog');
    const zoom=find('.zoom');
    const surface=name=>{
