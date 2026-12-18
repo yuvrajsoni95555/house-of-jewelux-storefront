@@ -29,7 +29,7 @@
       document.querySelector('#checkout-fields').hidden = false;
       document.querySelector('#checkout-enquiry').style.display = 'none';
       form.dataset.requestsEnabled = 'yes';
-      notice.textContent = 'Send an order request. We will use these details to confirm availability, shipping and the final total. No payment is taken now.';
+      notice.textContent = 'Send an order request. We will use these details to confirm availability and the final total. Delivery within India is free. No payment is taken now.';
       submit.textContent = 'Send order request';
       submit.disabled = !cart.length;
     } catch {}

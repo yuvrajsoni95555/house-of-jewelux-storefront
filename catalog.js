@@ -6,13 +6,29 @@ const posts=Array.isArray(site.posts)?site.posts:[];
 const settings=site.settings||{};
 const sizes=['One size','6','8','10','12','14','16','18','20','22'],MAX_QTY=10;
 const findProduct=id=>products.find(p=>p.id===id);
+const stockLimit=id=>{
+ const stock=findProduct(id)?.stockQuantity;
+ return Number.isSafeInteger(stock)&&stock>=0?Math.min(stock,MAX_QTY):MAX_QTY;
+};
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
 const productKind=p=>p.demo?'Demo product':p.kind||'Jewellery';
 function readList(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch{return [];}}
 function writeList(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
 const validLine=i=>i&&findProduct(i.id)&&sizes.includes(i.size)&&Number.isSafeInteger(i.quantity)&&i.quantity>0;
 let cart=[],wishlist=[];
-function loadStore(){cart=readList('rivane-cart').filter(validLine).map(i=>({...i,quantity:Math.min(i.quantity,MAX_QTY)}));wishlist=[...new Set(readList('rivane-wishlist').filter(id=>findProduct(id)))];}
+function loadStore(){
+ const restored=[];
+ for(const item of readList('rivane-cart').filter(validLine)){
+  const remaining=stockLimit(item.id)-restored.filter(line=>line.id===item.id).reduce((sum,line)=>sum+line.quantity,0);
+  if(remaining>0){
+   const count=Math.min(item.quantity,remaining),existing=restored.find(line=>line.id===item.id&&line.size===item.size);
+   if(existing)existing.quantity+=count;
+   else restored.push({...item,quantity:count});
+  }
+ }
+ cart=restored;
+ wishlist=[...new Set(readList('rivane-wishlist').filter(id=>findProduct(id)))];
+}
 loadStore();
 const cartCount=()=>cart.reduce((n,i)=>n+i.quantity,0);
 const subtotal=()=>cart.reduce((n,i)=>n+findProduct(i.id).price*i.quantity,0);
@@ -21,17 +37,20 @@ function save(){
  document.querySelectorAll('[data-count],[data-cart-count]').forEach(el=>{const n=cartCount();el.textContent=n;el.hidden=!n;});
  document.querySelectorAll('[data-wishlist-count]').forEach(el=>{el.textContent=wishlist.length;el.hidden=!wishlist.length;});
 }
+const remainingStock=id=>Math.max(0,stockLimit(id)-cart.filter(i=>i.id===id).reduce((sum,i)=>sum+i.quantity,0));
 /* Returns false when the line is already at the per-item limit. */
 function addItem(id,size,quantity=1){
  const product=findProduct(id);
  if(!product||!Number.isSafeInteger(product.price)||product.price<=0||!sizes.includes(size)||!Number.isSafeInteger(quantity)||quantity<1)return false;
  const line=cart.find(i=>i.id===id&&i.size===size);
- if(line){if(line.quantity>=MAX_QTY)return false;line.quantity=Math.min(MAX_QTY,line.quantity+quantity);}else cart.push({id,size,quantity:Math.min(MAX_QTY,quantity)});
+ const amount=Math.min(quantity,remainingStock(id));
+ if(amount<1)return false;
+ if(line)line.quantity+=amount;else cart.push({id,size,quantity:amount});
  save();document.dispatchEvent(new CustomEvent('rivane:added',{detail:{id}}));return true;
 }
 function changeQuantity(id,size,change){
  const line=cart.find(i=>i.id===id&&i.size===size);if(!line)return;
- if(change==='remove')cart=cart.filter(i=>i!==line);else{line.quantity=Math.min(MAX_QTY,line.quantity+Number(change));if(line.quantity<1)cart=cart.filter(i=>i!==line);}
+ if(change==='remove')cart=cart.filter(i=>i!==line);else{const adjustment=Number(change);if(!Number.isSafeInteger(adjustment))return;line.quantity+=Math.min(remainingStock(id),adjustment);if(line.quantity<1)cart=cart.filter(i=>i!==line);}
  save();
 }
 function toggleWishlist(id){if(!findProduct(id))return false;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();return wishlist.includes(id);}

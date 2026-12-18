@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const load=(stored,withPrice=false)=>{
+const load=(stored,withPrice=false,stock=undefined)=>{
  const store=new Map(Object.entries(stored));
- const products=JSON.parse(readFileSync('data/content.json','utf8')).products;products.find(product=>product.id==='radiant').price=withPrice?1000:0;
+ const products=JSON.parse(readFileSync('data/content.json','utf8')).products;products.forEach(product=>{product.stockQuantity=stock;});products.find(product=>product.id==='radiant').price=withPrice?1000:0;
  const ctx={localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},document:{querySelectorAll:()=>[],dispatchEvent(){}},window:{addEventListener(){},RIVANE:{products,settings:{}}},CustomEvent:class{},Event:class{},Intl};
  vm.createContext(ctx);vm.runInContext(readFileSync('catalog.js','utf8')+';this.api={addItem,changeQuantity,toggleWishlist,subtotal,cartCount,get cart(){return cart},get wishlist(){return wishlist}}',ctx);
  return {api:ctx.api,store};
@@ -31,3 +31,11 @@ test('bag adds, caps, adjusts and totals',()=>{
 });
 
 test('unpriced items and invalid quantities cannot be added',()=>{const {api}=load({});assert.equal(api.addItem('radiant','One size'),false);const priced=load({},true).api;assert.equal(priced.addItem('radiant','One size',-1),false);assert.equal(priced.addItem('radiant','One size',1.5),false);assert.equal(priced.cartCount(),0);});
+
+test('the last piece cannot be added twice, even across saved sizes',()=>{
+ const {api}=load({'rivane-cart':JSON.stringify([{id:'radiant',size:'One size',quantity:2},{id:'radiant',size:'8',quantity:1}])},true,1);
+ assert.equal(api.cartCount(),1);
+ assert.equal(api.addItem('radiant','8'),false);
+ api.changeQuantity('radiant','One size',1);
+ assert.equal(api.cartCount(),1);
+});
