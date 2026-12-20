@@ -13,16 +13,30 @@ Static jewellery site (GitHub Pages or Vercel). No build step.
 - Legal pages, GST, shipping charges and material details need owner input.
 - On Vercel, content comes from Blob storage: replace `content.json` there.
 
-## Checkout order requests
+## Online checkout setup
 
-Checkout can accept unpaid requests for manual review. The Vercel handler stores
-each request in private Blob storage under orders/ and shows an acknowledgement
-only after storage succeeds. Orders are subject to availability and a final
-quote. The subtotal excludes pending shipping and taxes.
+Checkout uses hosted Razorpay Payment Links. The server checks catalogue prices,
+reserves stock in private Blob storage and checks the payment link against
+Razorpay before marking the order paid. India shipping is free. The final
+price uses the business's approved 3% GST treatment.
 
-Before enabling requests, confirm the review workflow, access and retention for
-private order records, shipping and taxes, and the verified Resend sender. Set
-ORDER_EMAIL_FROM and RESEND_API_KEY as server-only production variables, configure
-abuse controls for the public endpoint, and verify the flow in a non-production
-environment. Set CHECKOUT_REQUESTS_ENABLED=true only when ready to accept real
-requests. This flow does not collect payments.
+1. Set server-only `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RESEND_API_KEY`
+   and `ORDER_EMAIL_FROM` in Vercel. Verify the sender in Resend. Production
+   requires live Razorpay keys. Preview requires test keys and an explicit
+   `CHECKOUT_ORIGIN` matching the preview URL.
+2. Set `CHECKOUT_GST_MODE` to `included` or `added` after agreeing how the
+   confirmed prices should appear on the invoice. Confirm the applicable
+   classification and the invoice setup before accepting payments.
+3. Set a random server-only `CHECKOUT_WEBHOOK_TOKEN` of at least 32 characters.
+   Register `/api/payment-webhook?token=<token>` with Razorpay for payment link
+   paid, expired and cancelled events. The endpoint retrieves payment status
+   from Razorpay. Configure creation-rate limits on `POST /api/checkout`.
+4. Use test keys in a preview deployment to verify pending and paid states,
+   inventory holds, webhook delivery, confirmation email, and order handoff
+   to staff. Set `ONLINE_CHECKOUT_ENABLED=true` in production only once those
+   checks and the production merchant setup are complete.
+
+The order records, including shipping details, are in the private Blob store.
+Keep access restricted to fulfilment staff. The production ledger is
+`online-orders/production.json`. Keep a stalled reservation until the payment
+provider confirms that its link never existed or can no longer be paid.
