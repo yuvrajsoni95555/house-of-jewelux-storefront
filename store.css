@@ -132,3 +132,33 @@ body .store-footer__base a{background:#fff;color:#111}
 }
 
 #shop-collection{scroll-margin-top:100px}
+
+/* Separate Soft Luxury preview: do not merge until owner approval. */
+:root{--soft-paper:#F8F7F4;--soft-surface:#E5E1DC;--soft-card:#EDEAE5;--soft-ink:#252422;--soft-muted:#5F5852;--soft-line:#CFC8C0;--paper:var(--soft-paper);--ink:var(--soft-ink);--rule:var(--soft-line);--line:var(--soft-line)}
+:root[data-jewelux-collection="women"]{--soft-paper:#FFF9F6;--soft-surface:#F5E7E4;--soft-card:#F1DFDA;--soft-line:#D5B8B5}
+body{background:var(--soft-paper)!important;color:var(--soft-ink)}
+body .page-header{background:var(--soft-paper)!important;color:var(--soft-ink)!important;border-color:var(--soft-line)!important}
+body .page-header :is(a,button){color:var(--soft-ink)}
+body .page-header nav a:is(:hover,[aria-current=page]){color:#60564D;text-decoration:underline;text-underline-offset:4px}
+body .page-header .page-logo img{filter:brightness(0)}
+body .page-header .shared-mobile-nav{background:var(--soft-paper)!important;color:var(--soft-ink)}
+body .band{background:var(--soft-paper)}
+body .band--dark{background:var(--soft-surface);color:var(--soft-ink)}
+body :is(.art,.split__art,.cart-photo,.photo-product,.product-photo,.product-image){background-color:var(--soft-card)}
+body :is(.split,.assure,.toolbar,.detail,.prose,.shared-dialog,.cart-summary,.checkout-notice){background-color:var(--soft-paper);color:var(--soft-ink);border-color:var(--soft-line)}
+body .piece p{color:var(--soft-muted)}
+body .piece .piece__price{color:var(--soft-ink)}
+body .btn--dark,body .chips button[aria-pressed=true],body .chips button.active{background:var(--soft-ink);color:white;border-color:var(--soft-ink)}
+body .collection-selector a{border-color:var(--soft-line)}
+body .store-footer{background:var(--soft-surface);color:var(--soft-ink)}
+body .store-footer h2{color:var(--soft-ink);border-color:var(--soft-line)}
+body .store-footer a:hover{color:#62574D;text-decoration:underline}
+body .store-footer__brand img{filter:brightness(0)}
+body .store-footer__wave path{fill:var(--soft-paper)}
+body .store-footer__tag,body .store-footer__contact a,body .store-footer__brand p:last-child a{color:var(--soft-muted)}
+body .store-footer__base,body .store-footer__contact{border-color:var(--soft-line)}
+body .store-footer__base a{background:var(--soft-ink);color:white}
+body .jhero{background:radial-gradient(ellipse at 75% 35%,#F8F7F4,var(--soft-surface) 70%);color:var(--soft-ink)}
+body .jhero__piece{filter:drop-shadow(0 18px 20px #302A2626)}
+body .jhero .btn--ghost{color:var(--soft-ink);border-color:var(--soft-ink)}
+body rivane-jewels{--soft-hero:var(--soft-surface);--soft-hero-hi:var(--soft-paper)}
