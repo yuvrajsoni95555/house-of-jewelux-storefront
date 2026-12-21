@@ -342,3 +342,24 @@ dialog::backdrop{background:#090807b8}
 @media(max-width:700px){
  .feature-controls{right:6%;top:48px;bottom:auto}
 }
+
+/* Soft luxury palette preview; jewellery foreground files and proportions are unchanged. */
+:host{--soft-hero:#E5E1DC;--soft-hero-hi:#F8F7F4;--soft-ink:#252422;background:var(--soft-hero-hi);color:var(--soft-ink)}
+.feature,.stage,.scene{background:var(--soft-hero);color:var(--soft-ink)}
+.feature-room{background-image:radial-gradient(ellipse at 76% 27%,var(--soft-hero-hi) 0%,transparent 62%),linear-gradient(110deg,var(--soft-hero),#D9D3CD)!important}
+.feature-room[data-piece="rose-weave"]:after{display:none}
+.room{visibility:hidden}
+.feature-shade,.wash,.lion .wash,.canary .wash{background:linear-gradient(90deg,#F8F7F420,transparent 65%)!important}
+.feature-word,.word,.lion .word,.canary .word,.radiant .word,.serpent .word,.facet .word,.duet .word,.lion-pendant .word{color:#81786F55!important;background:none!important;-webkit-text-fill-color:#81786F55}
+.feature-body,.desc,.feature-tag,.feature-meta,.copy{color:var(--soft-ink);text-shadow:none}
+.feature-art,[data-piece="duet"] .feature-art,.piece,.lion .piece,.canary .piece,.radiant .piece,.serpent .piece,.facet .piece,.duet .piece{filter:drop-shadow(0 5px 4px #40372F22) drop-shadow(0 12px 13px #40372F24)}
+.explore,.discover,:host([banner]) .discover{background:var(--soft-ink);color:#FFF;border-color:var(--soft-ink)}
+.explore:focus-visible,.feature:focus-visible{outline-color:var(--soft-ink)}
+.feature-controls button{background:#F8F7F4E6;color:var(--soft-ink);border:1px solid #A79D93}
+.feature-controls button:focus-visible{outline-color:var(--soft-ink)}
+.gesture-tip:after{background:#81786F}
+.drag-cursor{background:#F8F7F4B8;border-color:#81786F;color:var(--soft-ink);text-shadow:none}
+nav button:before{background:#81786F80;box-shadow:none}
+nav button[aria-current=true]:before,nav button:hover:before{background:var(--soft-ink)}
+.list{background:var(--soft-hero-hi)}
+.thumb,.zoom:not(.dark){background:#EDEAE5}
