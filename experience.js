@@ -65,7 +65,8 @@ function cartLines(){return cart.map(i=>{const p=findProduct(i.id);return `<arti
 function renderCart(){
  const root=document.querySelector('#page-cart');if(!root)return;
  if(!cart.length){const seen=recentlyViewed().slice(0,3);root.innerHTML=`<div class="cart-empty"><p>Your bag is waiting.</p><a class="button button--dark" href="jewellery.html">Explore the collection ↗</a></div>${seen.length?`<section class="related"><h2 class="eyebrow">RECENTLY VIEWED</h2><div class="products-grid">${seen.map(card).join('')}</div></section>`:''}`;return;}
- root.innerHTML=`<div class="cart-layout"><div>${cartLines()}<a class="text-link" href="jewellery.html">Continue shopping ↗</a></div><aside class="cart-summary"><h2>Bag summary</h2><p><span>Items (${cartCount()})</span><strong>${money(subtotal())}</strong></p><p>Free delivery within India. The subtotal shown covers the items.</p><a class="button button--dark button--full" href="checkout.html">Review checkout <span>↗</span></a><small><a href="info.html?topic=returns">3-day returns on unused pieces ↗</a></small></aside></div>`;
+ root.innerHTML=`<div class="cart-layout"><div>${cartLines()}<a class="text-link" href="jewellery.html">Continue shopping ↗</a></div><aside class="cart-summary"><h2>Bag summary</h2><div data-bag-totals></div><p data-bag-method>Confirm availability and delivery with us on WhatsApp.</p><div class="order-actions"><a class="button button--dark button--full" data-bag-order href="info.html?topic=contact">Order through WhatsApp</a><a class="text-link" data-bag-review href="checkout.html">Review order ↗</a></div><small><a href="info.html?topic=returns">3-day returns on unused pieces ↗</a></small></aside></div>`;
+ document.dispatchEvent(new Event('jewelux:bag-rendered'));
 }
 if(page==='cart')rerender=renderCart;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adjust]');if(!b)return;const [id,size,change]=b.dataset.adjust.split('|');changeQuantity(id,size,change);renderCart();});
@@ -74,7 +75,7 @@ const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh'
 if(page==='checkout'){
  const summary=document.querySelector('#checkout-summary'),form=document.querySelector('#checkout-form'),status=document.querySelector('#checkout-status'),place=document.querySelector('#place-order');
  form.elements.state.innerHTML='<option value="">Select state</option>'+STATES.map(s=>`<option>${s}</option>`).join('');
- const renderSummary=()=>{summary.innerHTML=cart.length?`<h2>Your bag</h2>${cart.map(i=>{const p=findProduct(i.id);return `<p>${p.name} · ${i.size} × ${i.quantity} <strong>${money(p.price*i.quantity)}</strong></p>`;}).join('')}<p>Items subtotal <strong>${money(subtotal())}</strong></p><p>India delivery <strong>Free</strong></p>`:'<h2>Your bag is empty.</h2><a href="jewellery.html">Explore the collection ↗</a>';};
+ const renderSummary=()=>{summary.innerHTML=cart.length?`<h2>Your bag</h2>${cart.map(i=>{const p=findProduct(i.id);return `<p>${p.name} · ${i.size} × ${i.quantity} <strong>${money(p.price*i.quantity)}</strong></p>`;}).join('')}`:'<h2>Your bag is empty.</h2><a href="jewellery.html">Explore the collection ↗</a>';};
  place.disabled=true;renderSummary();document.addEventListener('rivane:sync',renderSummary);
  form.addEventListener('input',()=>{status.textContent='';});
  form.addEventListener('submit',e=>{e.preventDefault();if(!form.dataset?.requestsEnabled)status.textContent='Checkout is not available yet. No order has been placed.';});

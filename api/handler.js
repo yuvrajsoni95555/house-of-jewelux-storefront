@@ -15,7 +15,8 @@ export default async function handler(req,res){
   const content=await store.loadContent();
   try{return await withPaidInventory(content);}catch{return content;}
  }};
- handle??=createAdmin({store:publicStore,auth:process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?{publishableKey:process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}:null});
+ const publishableKey=process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY||'';
+ handle??=createAdmin({store:publicStore,auth:publishableKey.startsWith('pk_live_')?{publishableKey}:null});
  const url=new URL(req.url,'http://x');
  const route=url.searchParams.get('route')||'';
  if(['checkout','payment-status','payment-webhook'].includes(route))return paymentHandler(req,res,url,store.loadContent);

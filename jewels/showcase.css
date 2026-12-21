@@ -327,3 +327,18 @@ dialog::backdrop{background:#090807b8}
  .explore{min-height:36px;padding:0 14px;margin-top:13px}
  .gesture-tip{display:none}
 }
+
+.feature-controls {
+ position:absolute;z-index:5;right:var(--edge);bottom:calc(6% + 28px);
+ display:flex;gap:4px;pointer-events:auto;align-items:center;
+}
+.feature-controls button {
+ min-width:44px;min-height:44px;padding:0 .6rem;background:#101010d9;color:#fff;
+ border:1px solid #ffffff80;font:inherit;font-size:.85rem;cursor:pointer;
+}
+.feature-controls button[hidden]{display:none}
+.feature-controls button:disabled{opacity:.72;cursor:default}
+.feature-controls button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:700px){
+ .feature-controls{right:6%;top:48px;bottom:auto}
+}

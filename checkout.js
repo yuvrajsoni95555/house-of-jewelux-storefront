@@ -1,8 +1,7 @@
-import { indiaTotals } from './pricing.js';
+import { bagOrderLines, onlineOrdering, orderTotals, setOrderLink, showMoney, totalsMarkup } from './ordering.js';
 
 (() => {
   const params=new URLSearchParams(location.search);
-  const showMoney=paise=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(paise/100);
   const receipt=document.querySelector('#receipt-message');
   if(receipt){
     const title=document.querySelector('#receipt-title');
@@ -56,55 +55,26 @@ import { indiaTotals } from './pricing.js';
   const enquiry=document.querySelector('#checkout-enquiry');
   let requestKey,requestSignature,busy=false;
 
-  function refreshEnquiry(totals){
-    const number=String(settings.whatsapp||settings.phone||'').replace(/\D/g,'');
-    if(!/^[1-9]\d{7,14}$/.test(number))return;
-    const siteOrigin='https://houseofjewelux.com/';
-    const message=['Hi House of Jewelux, I’d like to enquire about an order.'];
-    for(const {id,size,quantity} of cart){
-      const product=findProduct(id);
-      const productUrl=new URL('product.html',siteOrigin);
-      productUrl.searchParams.set('id',id);
-      message.push('',product.name+' × '+quantity+' · '+showMoney(product.price*quantity*100));
-      if(size&&size!=='One size')message.push('Size: '+size);
-      message.push('Product: '+productUrl.href);
-      if(product.image){
-        const photo=new URL(product.image,siteOrigin);
-        if(photo.protocol==='https:')message.push('Photo: '+photo.href);
-      }
-    }
-    if(cart.length)message.push('','Items subtotal: '+showMoney(totals.subtotal),'GST (3%): '+showMoney(totals.gst),
-      'Delivery within India: Free','Order total: '+showMoney(totals.total));
-    enquiry.href='https://wa.me/'+number+'?text='+encodeURIComponent(message.join('\n'));
-    enquiry.target='_blank';
-    enquiry.rel='noopener noreferrer';
-    enquiry.textContent='WhatsApp us about this order';
-  }
-
   function renderTotal(){
-    const totals=indiaTotals(subtotal()*100);
-    const {gst,total}=totals;
-    refreshEnquiry(totals);
-    totalPanel.hidden=!cart.length;
-    totalPanel.innerHTML='<p>GST (3%) <strong>'+showMoney(gst)+
-      '</strong></p><p>Order total <strong>'+showMoney(total)+'</strong></p>';
+    const lines=bagOrderLines();
+    const totals=orderTotals(lines);
+    enquiry.hidden=!lines.length;
+    if(lines.length)setOrderLink(enquiry,lines);
+    totalPanel.hidden=!lines.length;
+    totalPanel.innerHTML=totalsMarkup(totals);
     if(form.dataset.requestsEnabled){
-      submit.textContent='Pay '+showMoney(total)+' securely';
-      submit.disabled=busy||!cart.length;
+      submit.textContent='Pay '+showMoney(totals.total)+' securely';
+      submit.disabled=busy||!lines.length;
     }
   }
 
   async function configure(){
-    try{
-      const response=await fetch('/api/checkout',{cache:'no-store'});
-      if(!response.ok)return;
-      const availability=await response.json();
-      if(!availability.enabled || availability.taxMode!=='added')return;
-      document.querySelector('#checkout-fields').hidden=false;
-      form.dataset.requestsEnabled='yes';
-      notice.textContent='Delivery within India is free. You will pay securely on Razorpay and return here for your confirmation.';
-      renderTotal();
-    }catch{}
+    if(!await onlineOrdering())return;
+    document.querySelector('#checkout-fields').hidden=false;
+    form.dataset.requestsEnabled='yes';
+    notice.textContent='Delivery within India is free. You will pay securely on Razorpay and return here for your confirmation.';
+    enquiry.textContent='Enquire on WhatsApp';
+    renderTotal();
   }
   document.addEventListener('rivane:sync',renderTotal);
 

@@ -32,3 +32,9 @@
 .analytics-choices a { color: inherit; text-decoration: underline; }
 .analytics-choices p { margin: 0 0 .5rem; }
 .analytics-choices button { margin: .75rem .5rem 0 0; }
+
+.analytics-choices{width:min(32rem,calc(100% - 2rem));inset:0;margin:auto}
+.analytics-choices::backdrop{background:#0009}
+.analytics-choices h2{margin:0 0 .75rem;font-size:1.4rem}
+.analytics-choices button,.analytics-settings{min-height:44px}
+.analytics-settings--footer{background:transparent;color:inherit;border:0;padding:0;text-decoration:underline}

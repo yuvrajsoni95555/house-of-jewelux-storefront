@@ -1,7 +1,8 @@
 /* Customer accounts via Clerk (sign in, sign up, profile). Needs catalog.js. Clerk loads only on this page. */
 function loadClerk(){
- // Fallback so sign in also works on static copies of the site (GitHub Pages), whose data/site.js has no auth block.
- const key=site.auth?.publishableKey||'pk_test_aGFwcHktYWRkZXItMzkzMC5jbGVyay5hY2NvdW50cy5kZXYk';
+ const key=site.auth?.publishableKey||'';
+ const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+ if(!/^pk_live_[A-Za-z0-9_+/=-]+$/.test(key)&&!(local&&/^pk_test_[A-Za-z0-9_+/=-]+$/.test(key)))return Promise.resolve(null);
  const frontendApi=atob(key.split('_')[2]).replace(/\$$/,''); // the key encodes Clerk's frontend API host
  const add=(src,attrs={})=>new Promise((ok,bad)=>{const s=Object.assign(document.createElement('script'),{src,crossOrigin:'anonymous',onload:ok,onerror:bad});Object.entries(attrs).forEach(([k,v])=>s.setAttribute(k,v));document.head.append(s);});
  const here=new URL('account.html',location.href).href; // relative, so it also works under /house-of-jewelux-storefront/ on GitHub Pages
@@ -17,8 +18,8 @@ function loadClerk(){
  const root=document.querySelector('#account');if(!root)return;
  const intro=(t,p)=>`<div class="page-intro"><p class="eyebrow">House of Jewelux / ACCOUNT</p><h1>${t}</h1><p>${p}</p></div>`;
  root.innerHTML=intro('MY<br><em>ACCOUNT.</em>','Loading…');
- let clerk;try{clerk=await loadClerk();}catch(err){console.error('Clerk failed to load',err);clerk=null;}
- if(!clerk){root.innerHTML=intro('MY<br><em>ACCOUNT.</em>','Sign in could not load. Check your internet connection, turn off any ad blocker for this site, then refresh the page.');return;}
+ let clerk;try{clerk=await loadClerk();}catch(err){clerk=null;}
+ if(!clerk){root.innerHTML=intro('MY<br><em>ACCOUNT.</em>','Account sign-in is temporarily unavailable. You can still browse jewellery and <a href="info.html?topic=contact">contact us about an order</a>.');return;}
  const render=()=>{
   if(clerk.isSignedIn){
    const u=clerk.user,name=u.firstName||u.primaryEmailAddress?.emailAddress||'there',order=(()=>{try{return JSON.parse(localStorage.getItem('rivane-last-order'));}catch{return null;}})();

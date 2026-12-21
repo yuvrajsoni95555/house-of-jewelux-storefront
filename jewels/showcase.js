@@ -125,8 +125,22 @@ function mountHero(hero, initial, listen, motion, signal) {
    play();
  }
  const step = dir => show(wrap(target+dir),dir);
- // Pause autoplay for the product image and the product link only.
+ const controls=get('.feature-controls');
+ listen(controls.querySelector('[data-prev]'),'click',()=>step(-1));
+ listen(controls.querySelector('[data-next]'),'click',()=>step(1));
+ const pause=controls.querySelector('[data-pause]');
+ let paused=false;
+ const refreshPause=()=>{
+   pause.disabled=motion.matches;
+   pause.textContent=paused||motion.matches?'Play':'Pause';
+   pause.setAttribute('aria-label',motion.matches?'Autoplay off with reduced motion':paused?'Play slideshow':'Pause slideshow');
+ };
+ listen(pause,'click',()=>{paused=!paused;refreshPause()});
+ if(motion.addEventListener)listen(motion,'change',refreshPause);
+ refreshPause();
+ // Pause autoplay when the customer interacts with the piece.
  if(hero.getRootNode().host?.hasAttribute('hero-only')) {
+   pause.hidden=false;
    let productHovered=false, openingPiece=false;
    art.style.pointerEvents='auto';
    listen(art,'pointerenter',event=>{if(event.pointerType==='mouse')productHovered=true});
@@ -138,7 +152,7 @@ function mountHero(hero, initial, listen, motion, signal) {
    listen(window,'pageshow',()=>{openingPiece=false;productHovered=false});
    const timer=setInterval(()=>{
      const rect=hero.getBoundingClientRect();
-     if(motion.matches || document.hidden || productHovered || openingPiece || moving)return;
+     if(paused || motion.matches || document.hidden || productHovered || openingPiece || moving)return;
      if(link.matches(':focus-visible'))return;
      if(rect.bottom>0 && rect.top<innerHeight)step(1);
    },3000);
@@ -169,7 +183,7 @@ class RivaneJewels extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'})}
  connectedCallback(){
    const root=this.shadowRoot;
-   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=pendant-1')+'">';
+   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=ux-1')+'">';
    this.active=-1;this.frame=0;
    this.style.setProperty('--track-size', (100 + 112.5*(N-1))+'svh');
    this.motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -213,6 +227,7 @@ class RivaneJewels extends HTMLElement{
       </div>
      </div>
      <p class="feature-tag micro">Everyday.<br>Elevated.</p>
+     <div class="feature-controls" role="group" aria-label="Slideshow controls"><button type="button" data-prev aria-label="Previous piece">←</button><button type="button" data-pause hidden>Pause</button><button type="button" data-next aria-label="Next piece">→</button></div>
      <div class="feature-meta micro"><span class="gesture-tip">Drag to explore</span><span class="feature-count"></span></div>
      <div class="drag-cursor" aria-hidden="true">← DRAG →</div>
      <span class="sr announcement" aria-live="polite" aria-atomic="true"></span>
