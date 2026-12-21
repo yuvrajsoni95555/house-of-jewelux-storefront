@@ -24,3 +24,5 @@ if(header){
  header.querySelector('#shared-wishlist-open').addEventListener('click',()=>{renderWish();dialog.showModal();});
  save();
 }
+/* Preview only: select a collection palette without changing catalogue visibility. */
+;(()=>{const c=new URLSearchParams(location.search).get('collection');if(c==='men'||c==='women')document.documentElement.dataset.jeweluxCollection=c;})();
