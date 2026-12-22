@@ -42,3 +42,5 @@ The order records, including shipping details, are in the private Blob store.
 Keep access restricted to fulfilment staff. The production ledger is
 `online-orders/production.json`. Keep a stalled reservation until the payment
 provider confirms that its link never existed or can no longer be paid.
+
+Workshop video (home page): add `assets/making.mp4` (muted loop) and `assets/making-poster.webp`. The section stays hidden until the video file exists.

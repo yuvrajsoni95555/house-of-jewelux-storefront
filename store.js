@@ -11,7 +11,7 @@ if(where==='home'){
  const women=products.filter(p=>p.collection==='women');
  if(women.length)document.querySelector('#women-new').innerHTML=`<div class="grid">${women.slice(-4).reverse().map(card).join('')}</div>`;
  document.querySelectorAll('[data-women-kind]').forEach(el=>{const n=women.filter(p=>p.kind===el.dataset.womenKind).length;if(n)el.textContent=`${n} ${n===1?'piece':'pieces'}`;});
- document.querySelector('#men-grid').innerHTML=products.filter(p=>p.collection==='men').slice(0,4).map(card).join('');
+ document.querySelector('#men-grid').innerHTML=products.filter(p=>p.collection==='men').slice(0,3).map(card).join('');
 }
 
 if(where==='shop'||where==='jewellery'||where==='collection'){
@@ -67,7 +67,7 @@ if(where==='product'){
  const specs=(specifications.length?`<dl>${specifications.map(([label,value])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>`:'')+
   (missing.length?`<p>Confirm ${e(missing.join(', '))} with us before ordering.</p>`:'');
  const images=[...new Set([p.image,p.flat].filter(Boolean))];
- const gallery=`<div class="product-gallery" data-product-gallery><button type="button" class="product-zoom" data-zoom aria-label="Enlarge ${e(p.name)} photo">${art(p)}<span>Enlarge photo</span></button>${images.length>1?`<div class="product-thumbnails">${images.map((src,index)=>`<button type="button" data-gallery-src="${e(src)}" aria-label="View photo ${index+1}" aria-pressed="${index===0}"><img src="${e(src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<dialog class="product-photo-dialog" aria-label="${e(p.name)} photo"><form method="dialog"><button type="submit" autofocus aria-label="Close enlarged photo">Close ×</button></form><img alt="${e(p.name)}"></dialog></div>`;
+ const gallery=`<div class="product-gallery" data-product-gallery><button type="button" class="product-zoom" data-zoom aria-label="Enlarge ${e(p.name)} photo">${art(p).replace('loading="lazy"','fetchpriority="high"')}<span>Enlarge photo</span></button>${images.length>1?`<div class="product-thumbnails">${images.map((src,index)=>`<button type="button" data-gallery-src="${e(src)}" aria-label="View photo ${index+1}" aria-pressed="${index===0}"><img src="${e(src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<dialog class="product-photo-dialog" aria-label="${e(p.name)} photo"><form method="dialog"><button type="submit" autofocus aria-label="Close enlarged photo">Close ×</button></form><img alt="${e(p.name)}"></dialog></div>`;
  const buy=p.price>0&&sizeList.length&&p.stockQuantity!==0?`<label${ring?'':' hidden'}>Ring size <select id="size">${ring?'<option value="">Select</option>':''}${sizeList.map(s=>`<option>${s}</option>`).join('')}</select></label><button class="btn btn--line" type="button" id="add">Add to bag</button><p id="size-error" role="alert"></p>`:'';
  const canOrder=p.price>0&&p.stockQuantity!==0;
  const method=canOrder?'We’ll confirm availability and delivery on WhatsApp before you pay.':'Ask us for current availability and pricing.';
