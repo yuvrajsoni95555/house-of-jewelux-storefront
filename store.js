@@ -45,7 +45,7 @@ if(where==='shop'||where==='jewellery'||where==='collection'){
   if(sort.value==='high')list.sort((a,b)=>b.price-a.price);
   chips.innerHTML=['',...kinds].map(k=>`<button type="button" data-kind="${e(k)}" aria-pressed="${k===kind}">${e(k||'All')}</button>`).join('');
   document.querySelector('#page-products').innerHTML=list.length?list.map(card).join(''):(collection==='women'&&!stock.length?comingSoon:'<p>No pieces match. Try another category or search.</p>');
-  document.querySelector('#result-count').textContent=`${list.length} ${list.length===1?'piece':'pieces'}`;
+  document.querySelector('#result-count').textContent=stock.length?`${list.length} ${list.length===1?'piece':'pieces'}`:'';
  };
  chips.addEventListener('click',ev=>{const b=ev.target.closest('[data-kind]');if(b){kind=b.dataset.kind;render();}});
  [search,sort,tone].forEach(el=>el.addEventListener('input',render));
