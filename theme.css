@@ -1,0 +1,101 @@
+/* House of Jewelux themes. Every colour lives here, in one place.
+   Home (ivory) is the default; body[data-theme=women] and [data-theme=men] switch palettes.
+   A section can also carry data-theme to use another palette locally. Load this file last. */
+:root,[data-theme]{
+ --bg:#FBF7F2;--surface:#F4ECE3;--text:#2A1A1F;--muted:#5E4A50;--line:#E6D9CC;
+ --accent:#B8445E;--accent-text:#FFFFFF;--accent-hover:#9C3550;
+ --gold:#B08D4A;--footer-bg:#2A1A1F;--footer-text:#F3EAE2;--footer-muted:#D9C9BF;
+ --logo-filter:brightness(0) saturate(100%);
+}
+[data-theme=women]{
+ --bg:#FFFFFF;--surface:#F8D8DE;--text:#2A1A1F;--muted:#5A3F47;--line:#F0B3C5;
+ --accent:#B8445E;--accent-text:#FFFFFF;--accent-hover:#9C3550;
+ --petal-1:#FCC7D1;--petal-2:#F0B3C5;--petal-3:#E47990;--petal-4:#DE8C9C;
+ --gold:#B08D4A;
+}
+[data-theme=men]{
+ --bg:#14171C;--surface:#23272E;--text:#F3EFE7;--muted:#C3BDB2;--line:#343A43;
+ --accent:#C9A45C;--accent-text:#14171C;--accent-hover:#D8B776;
+ --gold:#C9A45C;--footer-bg:#0E1014;--footer-text:#F3EFE7;--footer-muted:#C3BDB2;
+ --logo-filter:none;
+}
+
+/* Base */
+html body{background:var(--bg);color:var(--text)}
+body :is(.page-main,main){background:var(--bg);color:var(--text)}
+::selection{background:var(--accent);color:var(--accent-text)}
+body :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Header: same shape everywhere, palette from the theme. Dark logo on light themes, white on men. */
+html body .page-header{background:var(--bg)!important;color:var(--text)!important;border-bottom:1px solid var(--line)!important}
+html body .page-header :is(a,button){color:var(--text)}
+html body .page-header nav a:is(:hover,[aria-current=page]){color:var(--accent)}
+html body .page-header .page-logo img{filter:var(--logo-filter)}
+html body .page-header .shared-mobile-nav{background:var(--bg)!important;border-color:var(--line)!important}
+.shared-dialog,.product-photo-dialog{background:var(--bg)!important;color:var(--text)}
+.shared-results span{color:var(--muted)}
+
+/* Buttons: one shape, theme colour */
+body :is(.btn--dark,.button--dark,.btn--accent){background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accent-text)!important}
+body :is(.btn--dark,.button--dark,.btn--accent):hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important}
+body .btn--line{background:transparent;border-color:var(--text);color:var(--text)}
+body .chips button,body .toolbar :is(input,select),body .detail select{background:var(--bg);color:var(--text);border-color:var(--line)}
+body .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+body .product-zoom>span:last-child{background:var(--accent);color:var(--accent-text)}
+
+/* Cards and lines */
+body .art,body .cart-photo,body .product-thumbnails button{background:var(--surface)}
+body .piece p,body .crumbs{color:var(--muted)}
+body .piece .piece__price{color:var(--text)}
+body :is(.toolbar,.detail details,.size-table th,.size-table td,.cart-line,.band__head){border-color:var(--line)}
+body .cart-summary,body .checkout-notice{background:var(--surface)!important;color:var(--text)}
+body .band--dark{background:var(--surface);color:var(--text)}
+.kicker,.eyebrow{color:var(--muted)}
+
+/* Footer */
+body .store-footer{background:var(--footer-bg);color:var(--footer-muted)}
+body .store-footer h2,body .store-footer a:hover{color:var(--footer-text)}
+body .store-footer h2{border-color:color-mix(in srgb,var(--footer-text) 18%,transparent)}
+body .store-footer__wave path{fill:var(--bg)}
+body .store-footer__tag,body .store-footer__contact a,body .store-footer__brand p:last-child a{color:var(--footer-muted)}
+body .store-footer__base a{background:var(--footer-text);color:var(--footer-bg)}
+
+/* Gold is for hairlines and icons only, never text. */
+.gold-rule{display:block;width:64px;height:1px;background:var(--gold);border:0;margin:20px 0}
+.line-icon{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.2}
+
+/* ---------- Home (ivory) ---------- */
+.whero{position:relative;display:grid;align-content:center;gap:8px;min-height:min(78svh,720px);padding:clamp(56px,10vw,128px) clamp(20px,6vw,96px);overflow:hidden}
+.whero h1{max-width:13ch;margin:6px 0 4px;font-size:clamp(40px,8vw,96px);line-height:.98;letter-spacing:-.03em;font-weight:500}
+.whero p{max-width:44ch;margin:0;line-height:1.7;color:var(--muted)}
+.whero__actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:20px}
+.whero__frame{position:absolute;inset:clamp(12px,2.5vw,28px);border:1px solid var(--gold);pointer-events:none}
+.whero__frame::after{content:'';position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.wcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wcats a{display:grid;justify-items:center;gap:12px;padding:28px 12px;border:1px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;text-align:center;transition:border-color .3s}
+.wcats a:hover{border-color:var(--gold)}
+.wcats strong{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.wcats small{font-size:12px;color:var(--muted)}
+.coming-soon{display:grid;justify-items:start;gap:10px;padding:clamp(28px,5vw,56px);border:1px solid var(--line);background:var(--surface)}
+.coming-soon h3{margin:0;font-size:clamp(22px,3vw,32px);font-weight:500}
+.coming-soon p{margin:0;max-width:52ch;line-height:1.7;color:var(--muted)}
+.men-teaser{border-block:1px solid var(--line)}
+.men-teaser .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.wcats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:900px){.men-teaser .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- Women (rose petal) ---------- */
+.petal-hero{position:relative;overflow:hidden;background:var(--surface);color:var(--text);padding:clamp(56px,9vw,120px) clamp(20px,6vw,96px)}
+.petal-hero h1{position:relative;max-width:14ch;margin:8px 0 12px;font-size:clamp(40px,7vw,88px);line-height:1;letter-spacing:-.03em;font-weight:500}
+.petal-hero p{position:relative;max-width:46ch;line-height:1.7;margin:0}
+.petal-hero .kicker,.petal-hero p{color:var(--muted)}
+.petal{position:absolute;border-radius:60% 0 60% 0;opacity:.55;pointer-events:none;animation:petal-drift 14s ease-in-out infinite alternate}
+.petal--1{width:180px;height:180px;right:6%;top:12%;background:var(--petal-1)}
+.petal--2{width:110px;height:110px;right:24%;bottom:10%;background:var(--petal-2);animation-delay:-5s}
+.petal--3{width:70px;height:70px;right:10%;bottom:24%;background:var(--petal-4);opacity:.4;animation-delay:-9s}
+@keyframes petal-drift{to{transform:translateY(-14px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.petal{animation:none}}
+@media(max-width:700px){.petal--1{width:110px;height:110px;right:-20px;top:16px}.petal--2,.petal--3{display:none}}
+
+/* ---------- Men (dark) ---------- */
+[data-theme=men] .art{background:var(--surface)}
