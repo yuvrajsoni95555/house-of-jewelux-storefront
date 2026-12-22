@@ -1,8 +1,8 @@
 /* Shared navigation for secondary storefront pages; homepage uses equivalent drawers. Needs catalog.js. */
 const header=document.querySelector('.page-header');
 if(header){
- const here=location.pathname.split('/').pop()||'index.html',cur=f=>f===here?' aria-current="page"':'';
- const links=`<a href="jewellery.html"${cur('jewellery.html')}>Jewellery</a><a href="about.html"${cur('about.html')}>The House of Jewelux edit</a><a href="blog.html"${cur('blog.html')}>Journal</a>`;
+ const here=location.pathname.split('/').pop()||'index.html',cur=f=>f===here||f===here+location.search?' aria-current="page"':'';
+ const links=[['women.html','Women'],['men.html','Men'],['jewellery.html?store=silver','Silver'],['jewellery.html?store=gold','Gold'],['blog.html','Journal']].map(([href,label])=>`<a href="${href}"${cur(href)}>${label}</a>`).join('');
  header.innerHTML=`<button class="shared-menu-button" type="button" aria-expanded="false" aria-controls="shared-mobile-nav" aria-label="Open menu">☰</button><a href="index.html" class="page-logo"><img src="assets/jewelux-wordmark-white.webp" alt="House of Jewelux home"></a><nav class="shared-nav" aria-label="Main navigation">${links}</nav><div class="shared-actions"><button type="button" id="shared-search-open" aria-label="Search products">⌕</button><button type="button" id="shared-wishlist-open" aria-label="View wishlist">♡ <span data-wishlist-count hidden>0</span></button><a href="account.html" class="account-link" aria-label="My account"${cur('account.html')}>Account</a><a href="cart.html" class="bag-link"${cur('cart.html')}>Bag <span data-count hidden>0</span></a></div><nav id="shared-mobile-nav" class="shared-mobile-nav" aria-label="Mobile navigation" hidden>${links}<a href="account.html"${cur('account.html')}>Account</a><a href="info.html?topic=contact">Contact</a></nav>`;
  const menu=header.querySelector('.shared-menu-button'),mobile=header.querySelector('#shared-mobile-nav');
  const setMenu=open=>{mobile.hidden=!open;menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');};
