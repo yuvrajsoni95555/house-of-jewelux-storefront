@@ -1,19 +1,19 @@
 /* House of Jewelux themes. Every colour lives here, in one place.
    Home (ivory) is the default; body[data-theme=women] and [data-theme=men] switch palettes.
    A section can also carry data-theme to use another palette locally. Load this file last. */
-:root,[data-theme]{
+html:root,html [data-theme]{
  --bg:#FBF7F2;--surface:#F4ECE3;--text:#2A1A1F;--muted:#5E4A50;--line:#E6D9CC;
  --accent:#B8445E;--accent-text:#FFFFFF;--accent-hover:#9C3550;
  --gold:#B08D4A;--footer-bg:#2A1A1F;--footer-text:#F3EAE2;--footer-muted:#D9C9BF;
  --logo-filter:brightness(0) saturate(100%);
 }
-[data-theme=women]{
+html [data-theme=women]{
  --bg:#FFFFFF;--surface:#F8D8DE;--text:#2A1A1F;--muted:#5A3F47;--line:#F0B3C5;
  --accent:#B8445E;--accent-text:#FFFFFF;--accent-hover:#9C3550;
  --petal-1:#FCC7D1;--petal-2:#F0B3C5;--petal-3:#E47990;--petal-4:#DE8C9C;
  --gold:#B08D4A;
 }
-[data-theme=men]{
+html [data-theme=men]{
  --bg:#14171C;--surface:#23272E;--text:#F3EFE7;--muted:#C3BDB2;--line:#343A43;
  --accent:#C9A45C;--accent-text:#14171C;--accent-hover:#D8B776;
  --gold:#C9A45C;--footer-bg:#0E1014;--footer-text:#F3EFE7;--footer-muted:#C3BDB2;
@@ -99,3 +99,9 @@ body .store-footer__base a{background:var(--footer-text);color:var(--footer-bg)}
 
 /* ---------- Men (dark) ---------- */
 [data-theme=men] .art{background:var(--surface)}
+/* A themed section paints its own palette (e.g. the men's teaser on the home page). */
+body [data-theme]{background:var(--bg);color:var(--text)}
+.toolbar[hidden],#result-count:empty{display:none}
+.grid>.coming-soon{grid-column:1/-1}
+.band__head a{white-space:nowrap}
+@media(max-width:699px){.wcats a:last-child:nth-child(odd){grid-column:1/-1}}

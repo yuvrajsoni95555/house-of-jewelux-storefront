@@ -8,8 +8,8 @@ const block=selector=>{
  const body=css.slice(css.indexOf(selector+'{')+selector.length+1);
  return Object.fromEntries([...body.slice(0,body.indexOf('}')).matchAll(/--([\w-]+):(#[0-9a-f]{6})/gi)].map(m=>[m[1],m[2]]));
 };
-const home=block(':root,[data-theme]');
-const themes={home,women:{...home,...block('[data-theme=women]')},men:{...home,...block('[data-theme=men]')}};
+const home=block('html:root,html [data-theme]');
+const themes={home,women:{...home,...block('html [data-theme=women]')},men:{...home,...block('html [data-theme=men]')}};
 const lum=hex=>{
  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);
  return .2126*r+.7152*g+.0722*b;
@@ -33,4 +33,9 @@ test('white text is never placed on light pink',()=>{
  // The pale petal shades are decoration only: white text on them fails AA.
  for(const c of ['petal-1','petal-2','surface'])assert.ok(ratio('#FFFFFF',themes.women[c])<4.5);
  assert.doesNotMatch(css,/color:\s*(#fff\b|#ffffff|white)[^}]*background:\s*var\(--(petal|surface)/i);
+});
+
+test('every page loads theme.css',async()=>{
+ const {readdirSync}=await import('node:fs');
+ for(const f of readdirSync('.').filter(f=>f.endsWith('.html')))assert.match(readFileSync(f,'utf8'),/href="theme\.css/,f);
 });
