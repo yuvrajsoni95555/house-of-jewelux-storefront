@@ -2,7 +2,9 @@
 
 Static jewellery site (GitHub Pages or Vercel). No build step.
 
-- `jewellery.html` and `jewels/`: the jewellery edit. Do not change.
+- `index.html`: women-first home. `women.html` and `men.html`: the two collection pages. The men's showcase hero (`jewels/`) now lives on `men.html`.
+- `theme.css`: every colour, in one place. Home (ivory) is the default; `data-theme="women"` and `data-theme="men"` switch palettes. Product pages follow the product's `collection`.
+- Adding a women's (or men's) piece: see `docs/ADD-PRODUCT.md`.
 - `data/content.json`: products, journal posts, settings. Publish with `node server.mjs --publish`.
 - The legacy storefront owner panel has been retired. Staff access is through HQ.
 - Tests: `node --test "test/*.mjs"`
