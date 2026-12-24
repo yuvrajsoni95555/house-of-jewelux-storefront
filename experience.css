@@ -103,7 +103,6 @@
 .account-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 26px}
 .account-actions{margin-bottom:40px}
 .clerk-mount{display:flex;justify-content:flex-start;margin:10px 0 60px}
-.shared-actions .account-link{text-decoration:none}
 @media(max-width:760px){.account-grid{grid-template-columns:1fr}}
 /* Sign in / sign up: copy on the left, form on the right */
 .account-auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:6vw;align-items:center;min-height:calc(100vh - 260px);padding-bottom:60px}

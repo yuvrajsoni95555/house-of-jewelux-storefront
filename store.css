@@ -121,7 +121,6 @@ body .store-footer__base a{background:#fff;color:#111}
  body .page-header .shared-actions{gap:0}
  body .page-header :is(.shared-actions button,.shared-menu-button,.bag-link){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .25rem}
  body .page-header .bag-link{font-size:.75rem;gap:3px}
- body .page-header .shared-actions .account-link{display:none}
  body .page-header .shared-mobile-nav:not([hidden]){gap:0!important;padding-block:.25rem;max-height:calc(100dvh - 60px);overflow:auto}
  body .page-header .shared-mobile-nav a{display:flex;align-items:center;min-height:44px;font-size:.875rem}
  .info-nav--wide{display:none}
