@@ -70,6 +70,8 @@ function toast(message){
 }
 function rememberViewed(id){writeList('rivane-viewed',[id,...readList('rivane-viewed').filter(x=>x!==id&&findProduct(x))].slice(0,6));}
 const recentlyViewed=()=>readList('rivane-viewed').filter(id=>findProduct(id)).map(findProduct);
+/* Lists and thumbnails use the 640px copy in jewels/small/; every product photo in jewels/ needs one (tested). */
+const smallPhoto=src=>String(src).replace(/^jewels\/(?=[^/]+\.webp$)/,'jewels/small/');
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Keep bag and wishlist in step when another tab changes them. */
 window.addEventListener('storage',e=>{if(e.key==='rivane-cart'||e.key==='rivane-wishlist'){loadStore();save();document.dispatchEvent(new Event('rivane:sync'));}});

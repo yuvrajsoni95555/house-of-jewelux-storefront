@@ -21,3 +21,9 @@ test('search finds whole words, collections and small typos',()=>{
  assert.deepEqual(['ring','rings','earing','women','men','gold cufflinks','silver ring','diamond',''].map(context.find),
   ['link','link','studs','studs,link','cuffs','cuffs','studs,link','','studs,link,cuffs']);
 });
+
+test('every product photo and Journal cover in jewels/ has a light copy for lists',()=>{
+ const content=JSON.parse(readFileSync('data/content.json','utf8'));
+ const photos=[...content.products.flatMap(p=>[p.image,p.flat]),...content.posts.map(p=>p.cover)].filter(src=>src?.startsWith('jewels/'));
+ for(const src of photos)assert.ok(readFileSync(src.replace('jewels/','jewels/small/')).length<120_000,src);
+});

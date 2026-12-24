@@ -10,7 +10,7 @@ test('men and women collections show only their assigned jewellery',()=>{
  const run=collection=>{
   const node=()=>({value:'',innerHTML:'',textContent:'',addEventListener(){},scrollIntoView(){}});
   const nodes=Object.fromEntries(['#store-title','#page-search','#page-sort','#tone','#kinds','#page-products','#result-count','#shop-collection','#tone-note'].map(k=>[k,node()]));
-  const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?collection='+collection,href:'http://localhost/jewellery.html'},URLSearchParams,URL,products,searchProducts:(q,list)=>list,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
+  const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?collection='+collection,href:'http://localhost/jewellery.html'},URLSearchParams,URL,products,searchProducts:(q,list)=>list,smallPhoto:x=>x,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
   vm.createContext(context);vm.runInContext(readFileSync('store.js','utf8'),context);return nodes;
  };
  const men=run('men'),women=run('women');
@@ -25,7 +25,7 @@ test('gold and rose tone collection still renders when the store switch is absen
  const products=JSON.parse(readFileSync('data/content.json','utf8')).products;
  const node=()=>({value:'',innerHTML:'',textContent:'',addEventListener(){},scrollIntoView(){}});
  const nodes=Object.fromEntries(['#store-title','#page-search','#page-sort','#tone','#kinds','#page-products','#result-count','#shop-collection','#tone-note'].map(k=>[k,node()]));
- const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?store=gold',href:'http://localhost/jewellery.html?store=gold'},URLSearchParams,URL,products,searchProducts:(q,list)=>list,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
+ const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?store=gold',href:'http://localhost/jewellery.html?store=gold'},URLSearchParams,URL,products,searchProducts:(q,list)=>list,smallPhoto:x=>x,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
  vm.createContext(context);vm.runInContext(readFileSync('store.js','utf8'),context);
  assert.equal(nodes['#store-title'].textContent,'Gold and rose-tone jewellery');
  assert.match(nodes['#page-products'].innerHTML,/Rose-Tone Link Ring/);
@@ -39,7 +39,7 @@ test('product SEO uses the product URL and omits invented offers',()=>{
  const root={innerHTML:'',querySelector:s=>s==='#wish'?wish:null};
  const description={content:''};
  const document={body:{dataset:{page:'product'}},head:{append:x=>appended.push(x)},querySelector:s=>s==='#product-page'?root:s==='meta[name=description]'?description:null,createElement:()=>({})};
- const context={document,location:{search:'?id='+product.id,href:'https://example.test/store/product.html?id='+product.id},URLSearchParams,URL,products:[product],findProduct:id=>id===product.id?product:null,escapeHtml:x=>String(x),money:n=>String(n),rememberViewed(){},sizes:['One size'],telHref:'',wishlist:[],toggleWishlist(){}};
+ const context={document,location:{search:'?id='+product.id,href:'https://example.test/store/product.html?id='+product.id},URLSearchParams,URL,products:[product],findProduct:id=>id===product.id?product:null,smallPhoto:x=>x,escapeHtml:x=>String(x),money:n=>String(n),rememberViewed(){},sizes:['One size'],telHref:'',wishlist:[],toggleWishlist(){}};
  vm.createContext(context);vm.runInContext(readFileSync('store.js','utf8'),context);
  const canonical=appended.find(x=>x.rel==='canonical'),schema=JSON.parse(appended.find(x=>x.type==='application/ld+json').textContent);
  assert.equal(canonical.href,'https://example.test/store/product.html?id='+product.id);

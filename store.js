@@ -2,13 +2,13 @@
 (()=>{
 const where=document.body.dataset.page,params=new URLSearchParams(location.search),e=escapeHtml;
 const price=p=>p.price>0?money(p.price):'Price on discussion';
-const art=p=>`<span class="art" data-kind="${e(p.kind||'')}"${p.back?` style="--room:url('${e(new URL(p.back,location.href).href)}')"`:''}><img src="${e(p.image)}" alt="${e(p.name)}" loading="lazy" decoding="async"></span>`;
-const card=p=>`<article class="piece"><a href="product.html?id=${e(p.id)}">${art(p)}<h3>${e(p.name)}</h3><p>${e(p.kind||'Jewellery')} · ${e(p.color)}</p><p class="piece__price">${price(p)}</p></a></article>`;
+const art=(p,src=p.image,load='lazy')=>`<span class="art" data-kind="${e(p.kind||'')}"${p.back?` style="--room:url('${e(new URL(p.back,location.href).href)}')"`:''}><img src="${e(src)}" alt="${e(p.name)}" loading="${load}" decoding="async"></span>`;
+const card=(p,index)=>`<article class="piece"><a href="product.html?id=${e(p.id)}">${art(p,smallPhoto(p.image),where==='jewellery'&&index<4?'eager':'lazy')}<h3>${e(p.name)}</h3><p>${e(p.kind||'Jewellery')} · ${e(p.color)}</p><p class="piece__price">${price(p)}</p></a></article>`;
 const catalogueKinds=[...new Set(products.map(p=>p.kind).filter(Boolean))];
 
 if(where==='home'){
  document.querySelector('#home-grid').innerHTML=products.slice(0,4).map(card).join('');
- document.querySelector('#home-cats').innerHTML=catalogueKinds.map(k=>{const p=products.find(x=>x.kind===k);return `<a href="jewellery.html?kind=${encodeURIComponent(k)}">${art(p)}<span>${e(k)}</span></a>`;}).join('');
+ document.querySelector('#home-cats').innerHTML=catalogueKinds.map(k=>{const p=products.find(x=>x.kind===k);return `<a href="jewellery.html?kind=${encodeURIComponent(k)}">${art(p,smallPhoto(p.image))}<span>${e(k)}</span></a>`;}).join('');
 }
 
 if(where==='shop'||where==='jewellery'){
@@ -59,7 +59,7 @@ if(where==='product'){
  const specs=(specifications.length?`<dl>${specifications.map(([label,value])=>`<div><dt>${e(label)}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>`:'')+
   (missing.length?`<p>Confirm ${e(missing.join(', '))} with us before ordering.</p>`:'');
  const images=[...new Set([p.image,p.flat].filter(Boolean))];
- const gallery=`<div class="product-gallery" data-product-gallery><button type="button" class="product-zoom" data-zoom aria-label="Enlarge ${e(p.name)} photo">${art(p)}<span>Enlarge photo</span></button>${images.length>1?`<div class="product-thumbnails">${images.map((src,index)=>`<button type="button" data-gallery-src="${e(src)}" aria-label="View photo ${index+1}" aria-pressed="${index===0}"><img src="${e(src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<dialog class="product-photo-dialog" aria-label="${e(p.name)} photo"><form method="dialog"><button type="submit" autofocus aria-label="Close enlarged photo">Close ×</button></form><img alt="${e(p.name)}"></dialog></div>`;
+ const gallery=`<div class="product-gallery" data-product-gallery><button type="button" class="product-zoom" data-zoom aria-label="Enlarge ${e(p.name)} photo">${art(p,p.image,'eager')}<span>Enlarge photo</span></button>${images.length>1?`<div class="product-thumbnails">${images.map((src,index)=>`<button type="button" data-gallery-src="${e(src)}" aria-label="View photo ${index+1}" aria-pressed="${index===0}"><img src="${e(smallPhoto(src))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<dialog class="product-photo-dialog" aria-label="${e(p.name)} photo"><form method="dialog"><button type="submit" autofocus aria-label="Close enlarged photo">Close ×</button></form><img alt="${e(p.name)}"></dialog></div>`;
  const buy=p.price>0&&sizeList.length&&p.stockQuantity!==0?`<label${ring?'':' hidden'}>Ring size <select id="size">${ring?'<option value="">Select</option>':''}${sizeList.map(s=>`<option>${s}</option>`).join('')}</select></label><button class="btn btn--line" type="button" id="add">Add to bag</button><p id="size-error" role="alert"></p>`:'';
  const canOrder=p.price>0&&p.stockQuantity!==0;
  const method=canOrder?'We’ll confirm availability and delivery on WhatsApp before you pay.':'Ask us for current availability and pricing.';
