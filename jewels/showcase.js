@@ -226,7 +226,7 @@ class RivaneJewels extends HTMLElement{
        <a class="explore micro" draggable="false">Explore piece <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
      </div>
-     <p class="feature-tag micro">Everyday.<br>Elevated.</p>
+     <p class="feature-tag micro">Where Elegance<br>Becomes Eternal</p>
      <div class="feature-controls" role="group" aria-label="Slideshow controls"><button type="button" data-prev aria-label="Previous piece">←</button><button type="button" data-pause hidden>Pause</button><button type="button" data-next aria-label="Next piece">→</button></div>
      <div class="feature-meta micro"><span class="gesture-tip">Drag to explore</span><span class="feature-count"></span></div>
      <div class="drag-cursor" aria-hidden="true">← DRAG →</div>

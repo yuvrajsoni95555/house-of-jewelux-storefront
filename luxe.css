@@ -6,7 +6,7 @@ body{background:var(--paper);color:var(--ink)}
 /* Typography: bold, calm sans headings (beats the older !important serif rule) */
 html body h1:not(#a):not(#b),html body h2:not(#a):not(#b),html body h1 *:not(#a):not(#b),html body h2 *:not(#a):not(#b){font-family:'DM Sans',Arial,sans-serif!important;font-weight:700!important;font-style:normal!important;letter-spacing:-.035em!important}
 h1,h2{line-height:1!important}
-.eyebrow{font:500 11px 'DM Sans'!important;letter-spacing:.18em!important;color:var(--muted)!important}
+.eyebrow{font:500 var(--fs-xs) 'DM Sans'!important;letter-spacing:.18em!important;color:var(--muted)!important}
 
 /* Announcement: thin black strip */
 .announcement{background:var(--night)!important;color:#fff!important;justify-content:center}
@@ -35,7 +35,7 @@ h1,h2{line-height:1!important}
 .hero__scroll{display:none!important}
 
 /* Buttons: sharp, monochrome */
-.button{border-radius:0!important;padding:14px 26px!important;gap:14px!important;font:600 11px 'DM Sans'!important;letter-spacing:.1em!important}
+.button{border-radius:0!important;padding:14px 26px!important;gap:14px!important;font:600 var(--fs-xs) 'DM Sans'!important;letter-spacing:.1em!important}
 .button--dark{background:var(--ink)!important;color:#fff!important}
 .button--light{background:#fff!important;color:var(--ink)!important}
 .button--dark:hover{background:#2a2a2a!important}
