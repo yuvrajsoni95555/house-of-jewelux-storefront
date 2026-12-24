@@ -10,21 +10,22 @@ test('men and women collections show only their assigned jewellery',()=>{
  const run=collection=>{
   const node=()=>({value:'',innerHTML:'',textContent:'',addEventListener(){},scrollIntoView(){}});
   const nodes=Object.fromEntries(['#store-title','#page-search','#page-sort','#tone','#kinds','#page-products','#result-count','#shop-collection','#tone-note'].map(k=>[k,node()]));
-  const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?collection='+collection,href:'http://localhost/jewellery.html'},URLSearchParams,URL,products,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
+  const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?collection='+collection,href:'http://localhost/jewellery.html'},URLSearchParams,URL,products,searchProducts:(q,list)=>list,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
   vm.createContext(context);vm.runInContext(readFileSync('store.js','utf8'),context);return nodes;
  };
  const men=run('men'),women=run('women');
  assert.equal(men['#result-count'].textContent,`${current.filter(p=>p.collection==='men').length} pieces`);
  assert.doesNotMatch(men['#page-products'].innerHTML,/women-test/);
  assert.match(women['#page-products'].innerHTML,/women-test/);
- assert.equal(women['#result-count'].textContent,'1 piece');
+ assert.equal(women['#result-count'].textContent,`${products.filter(p=>p.collection==='women').length} pieces`);
+ assert.doesNotMatch(women['#page-products'].innerHTML,/id=lion-pendant/);
 });
 
 test('gold and rose tone collection still renders when the store switch is absent',()=>{
  const products=JSON.parse(readFileSync('data/content.json','utf8')).products;
  const node=()=>({value:'',innerHTML:'',textContent:'',addEventListener(){},scrollIntoView(){}});
  const nodes=Object.fromEntries(['#store-title','#page-search','#page-sort','#tone','#kinds','#page-products','#result-count','#shop-collection','#tone-note'].map(k=>[k,node()]));
- const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?store=gold',href:'http://localhost/jewellery.html?store=gold'},URLSearchParams,URL,products,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
+ const context={document:{body:{dataset:{page:'jewellery'}},querySelector:s=>nodes[s]||null},location:{search:'?store=gold',href:'http://localhost/jewellery.html?store=gold'},URLSearchParams,URL,products,searchProducts:(q,list)=>list,escapeHtml:x=>String(x),money:n=>String(n),requestAnimationFrame:fn=>fn()};
  vm.createContext(context);vm.runInContext(readFileSync('store.js','utf8'),context);
  assert.equal(nodes['#store-title'].textContent,'Gold and rose-tone jewellery');
  assert.match(nodes['#page-products'].innerHTML,/Rose-Tone Link Ring/);

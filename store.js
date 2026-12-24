@@ -7,8 +7,6 @@ const card=p=>`<article class="piece"><a href="product.html?id=${e(p.id)}">${art
 const catalogueKinds=[...new Set(products.map(p=>p.kind).filter(Boolean))];
 
 if(where==='home'){
- const womenLink=document.querySelector('#women-collection');
- if(womenLink && products.some(p=>p.collection==='women'))womenLink.hidden=false;
  document.querySelector('#home-grid').innerHTML=products.slice(0,4).map(card).join('');
  document.querySelector('#home-cats').innerHTML=catalogueKinds.map(k=>{const p=products.find(x=>x.kind===k);return `<a href="jewellery.html?kind=${encodeURIComponent(k)}">${art(p)}<span>${e(k)}</span></a>`;}).join('');
 }
@@ -33,14 +31,13 @@ if(where==='shop'||where==='jewellery'){
  tone.innerHTML=['',...new Set(stock.map(p=>p.color))].map(t=>`<option value="${e(t)}">${e(t||'All tones')}</option>`).join('');
  search.value=params.get('q')||'';
  const render=()=>{
-  const q=search.value.trim().toLowerCase();
-  const list=stock.filter(p=>(!kind||p.kind===kind)&&(!tone.value||p.color===tone.value)&&`${p.name} ${p.kind} ${p.color}`.toLowerCase().includes(q));
+  const list=searchProducts(search.value,stock.filter(p=>(!kind||p.kind===kind)&&(!tone.value||p.color===tone.value)));
   if(sort.value==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
   // unpriced pieces sort last in both price orders
   if(sort.value==='low')list.sort((a,b)=>(a.price||Infinity)-(b.price||Infinity));
   if(sort.value==='high')list.sort((a,b)=>b.price-a.price);
   chips.innerHTML=['',...kinds].map(k=>`<button type="button" data-kind="${e(k)}" aria-pressed="${k===kind}">${e(k||'All')}</button>`).join('');
-  document.querySelector('#page-products').innerHTML=list.length?list.map(card).join(''):(collection==='women'&&!stock.length?'<p>No pieces in the women’s collection yet.</p>':'<p>No pieces match. Try another category or search.</p>');
+  document.querySelector('#page-products').innerHTML=list.length?list.map(card).join(''):(collection==='women'&&!stock.length?'<p>Women’s pieces are coming soon. <a href="info.html?topic=contact">Ask us what is available</a> or <a href="jewellery.html">view all jewellery</a>.</p>':'<p>No pieces match. Try another category or search.</p>');
   document.querySelector('#result-count').textContent=`${list.length} ${list.length===1?'piece':'pieces'}`;
  };
  chips.addEventListener('click',ev=>{const b=ev.target.closest('[data-kind]');if(b){kind=b.dataset.kind;render();}});

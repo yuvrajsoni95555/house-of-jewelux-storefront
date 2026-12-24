@@ -1,7 +1,8 @@
 /* Shared catalogue, bag, wishlist and site settings for every page. */
 /* Products, posts and settings come from data/site.js, which the admin panel generates. */
 const site=window.RIVANE||{};
-const products=Array.isArray(site.products)?site.products:[];
+/* Women's pieces lead every list; the saved order is kept within each group. */
+const products=(Array.isArray(site.products)?[...site.products]:[]).sort((a,b)=>(b.collection==='women')-(a.collection==='women'));
 const posts=Array.isArray(site.posts)?site.posts:[];
 const settings=site.settings||{};
 const sizes=['One size','6','8','10','12','14','16','18','20','22'],MAX_QTY=10;
@@ -11,6 +12,14 @@ const stockLimit=id=>{
  return Number.isSafeInteger(stock)&&stock>=0?Math.min(stock,MAX_QTY):MAX_QTY;
 };
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+/* Best matches for a search: whole-word starts only, so "ring" does not find earrings. Plurals and doubled letters are forgiven. */
+const searchWords=text=>String(text).toLowerCase().replace(/[’']s\b/g,'').replace(/(.)\1+/g,'$1').split(/[^a-z0-9]+/).filter(Boolean).map(w=>w.length>3?w.replace(/s$/,''):w);
+function searchProducts(query,list=products){
+ const wanted=searchWords(query);if(!wanted.length)return list.slice();
+ const scored=list.map(p=>{const words=searchWords([p.name,p.kind,p.color,p.collection].join(' '));return [p,wanted.filter(w=>words.some(x=>x.startsWith(w))).length];});
+ const best=Math.max(0,...scored.map(([,n])=>n));
+ return best?scored.filter(([,n])=>n===best).map(([p])=>p):[];
+}
 const productKind=p=>p.demo?'Demo product':p.kind||'Jewellery';
 function readList(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch{return [];}}
 function writeList(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
@@ -72,5 +81,13 @@ function applySettings(){
  document.querySelectorAll('[data-site-announcement]').forEach(el=>{el.textContent=settings.announcement||'';el.hidden=!settings.announcement;});
 }
 applySettings();
+/* Contact links open a WhatsApp chat. Their own href, the contact page, stays as the fallback. */
+const whatsappNumber=String(settings.whatsapp||settings.phone||'').replace(/\D/g,'');
+const whatsappChat=/^[1-9]\d{7,14}$/.test(whatsappNumber)?`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi House of Jewelux, I’d like to know more about your jewellery.')}`:'';
+if(whatsappChat)document.addEventListener('click',event=>{
+ const link=event.target.closest?.('a[href="info.html?topic=contact"]');
+ if(!link||link.closest('.info-nav')||link.hasAttribute('data-product-order')||link.hasAttribute('data-bag-order')||link.id==='checkout-enquiry')return;
+ link.href=whatsappChat;link.target='_blank';link.rel='noopener noreferrer';
+},true);
 /* Page titles and descriptions from the admin SEO tab, so edits show without a redeploy. */
 (()=>{if(typeof location==='undefined')return;const file=location.pathname.split('/').pop()||'index.html',key={'index.html':'home','shop.html':'shop','about.html':'about','blog.html':'blog'}[file],p=key&&site.seo?.[key];if(!p)return;document.title=p.title;document.querySelector('meta[name=description]')?.setAttribute('content',p.description);})();

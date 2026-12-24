@@ -132,3 +132,14 @@ body .store-footer__base a{background:#fff;color:#111}
 }
 
 #shop-collection{scroll-margin-top:100px}
+
+/* Comfortable touch targets in the mobile footer. */
+@media(max-width:800px){
+ .store-footer nav{gap:0}
+ .store-footer nav a{display:flex;align-items:center;min-height:44px}
+ .store-footer__contact a{display:inline-block;padding:8px 0}
+}
+
+/* Cut-out product photos used as Journal covers are shown whole. */
+.post-cover,.post-hero{background:#f5f2ed}
+.post-cover img[src^="jewels/"],.post-hero img[src^="jewels/"]{box-sizing:border-box;padding:8%;object-fit:contain;object-position:center}

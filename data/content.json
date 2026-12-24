@@ -3,7 +3,7 @@
   "siteUrl": "",
   "announcement": "3-day returns on unused pieces",
   "phone": "+91 63770 61020",
-  "address": "305, Mangla Marg, Bada Akhada, Krishna Nagar, Brahampuri, Jaipur, Rajasthan 302002",
+  "address": "1870, Barah Gangor Ka Rasta, Bapu Bazar Johari Bazaar, Jaipur, Rajasthan 302003",
   "email": "info@houseofjewelux.com",
   "ogImage": "assets/jewelux-share-banner.webp"
  },
@@ -41,7 +41,7 @@
    "back": "jewels/08-radiant-room.webp",
    "demo": false,
    "published": true,
-   "collection": "men"
+   "collection": "women"
   },
   {
    "id": "lion-pendant",
@@ -71,7 +71,7 @@
    "back": "jewels/11-duet-room.webp",
    "demo": false,
    "published": true,
-   "collection": "men"
+   "collection": "women"
   },
   {
    "id": "serpent",
@@ -86,7 +86,7 @@
    "back": "jewels/09-serpent-room.webp",
    "demo": false,
    "published": true,
-   "collection": "men"
+   "collection": "women"
   },
   {
    "id": "facet",
@@ -101,7 +101,7 @@
    "back": "jewels/10-facet-room.webp",
    "demo": false,
    "published": true,
-   "collection": "men"
+   "collection": "women"
   },
   {
    "id": "weave",
@@ -159,7 +159,7 @@
    "tags": [
     "Care"
    ],
-   "cover": "jewels/08-radiant-room.webp",
+   "cover": "jewels/08-radiant.webp",
    "body": "Good care is mostly about what you avoid.\n\n## Last on, first off\nPut jewellery on after perfume, lotion and hair products, and take it off before you change.\n\n## Keep it dry\nRemove pieces before swimming, bathing or exercise.\n\n## Wipe after wearing\nA soft, dry cloth removes skin oils before they dull the surface.\n\n## Store separately\nGive each piece its own pouch or compartment so stones do not scratch metal.\n\n## Check the settings\nLook at prongs and clasps now and then. If a stone moves, stop wearing the piece and contact us.",
    "seoTitle": "Jewellery care: five habits that keep shine",
    "seoDescription": "Small habits protect finishes, stones and clasps.",
@@ -175,7 +175,7 @@
     "Sizing",
     "Rings"
    ],
-   "cover": "jewels/10-facet-room.webp",
+   "cover": "jewels/10-facet-rose-link.webp",
    "body": "An estimate at home is a starting point, not a guarantee.\n\n## What you need\nA thin strip of paper, a pen and a ruler with millimetres.\n\n## Measure\n- Wrap the strip around the base of the finger\n- Mark where it overlaps\n- Lay it flat and measure the length in millimetres\n\n## Then\nMeasure at the end of the day, when fingers are slightly larger. Wide bands fit more snugly than narrow ones. See our [size guide](info.html?topic=size) before ordering.",
    "seoTitle": "How to measure your ring size at home",
    "seoDescription": "A strip of paper and a ruler give a useful first estimate.",
@@ -190,7 +190,7 @@
    "tags": [
     "Styling"
    ],
-   "cover": "jewels/06-lion-room.webp",
+   "cover": "jewels/11-duet.webp",
    "body": "A strong piece needs space around it.\n\n## Choose the lead\nA brooch on a lapel, a wide ring or a pair of bold cufflinks. Pick one.\n\n## Match the tone\nKeep the other metals in the same family: gold with gold, silver with silver.\n\n## Leave room\nPlain surfaces and open necklines make detail easier to see.\n\nReady to choose? [Explore the collection](shop.html).",
    "seoTitle": "Styling with one statement piece",
    "seoDescription": "Let a single piece lead and keep everything else quiet.",

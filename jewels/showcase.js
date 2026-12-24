@@ -7,10 +7,10 @@ const number = i => String(i+1).padStart(2,'0');
 // Each scene has independent transparent artwork, background and copy.
 const collection = [
  ['08-radiant','RADIANT','Radiant Stud Earrings','Four polished prongs frame each radiant-cut stone. An open V-shaped setting reveals the facets from the side.','Earrings','Graphite'],
- ['12-lion-pendant','ROAR','Lion Pendant','A sculpted mane of clear stones frames deep red eyes and polished rose-toned fangs.','Pendant','Charcoal'],
  ['11-duet','DUET','Duet Necklaces','Blue and green stones follow one curve. Clear stones trace the other in a silver-toned lattice.','Necklaces','Espresso'],
  ['09-serpent','SERPENT','Serpent Bracelet','Curved rows of clear stones meet a tapered tip on a rose-toned beaded band.','Bracelet','Petrol Blue'],
  ['10-facet','LINK','Rose-Tone Link Ring','A rose-toned linked design with rows of clear stones.','Ring','Deep Plum'],
+ ['12-lion-pendant','ROAR','Lion Pendant','A sculpted mane of clear stones frames deep red eyes and polished rose-toned fangs.','Pendant','Charcoal'],
  ['02-rose-weave','WEAVE','Rose Weave Bracelet','Rose-toned bars weave through three rows of open, stepped links.','Bracelet','Ivory'],
  ['06-lion','LION','Lion Brooch','Ruby-red eyes, a pavé face and a sweeping gold-toned mane.','Brooch','Garnet'],
  ['07-canary','CANARY','Canary Cufflinks','Clear baguettes trace all eight sides of each canary-yellow centre stone.','Cufflinks','Midnight Blue']

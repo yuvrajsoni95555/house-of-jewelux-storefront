@@ -2,7 +2,7 @@
 const header=document.querySelector('.page-header');
 if(header){
  const here=location.pathname.split('/').pop()||'index.html',cur=f=>f===here?' aria-current="page"':'';
- const links=`<a href="jewellery.html"${cur('jewellery.html')}>Jewellery</a><a href="about.html"${cur('about.html')}>The House of Jewelux edit</a><a href="blog.html"${cur('blog.html')}>Journal</a>`;
+ const links=`<a href="jewellery.html?collection=women">Women</a><a href="jewellery.html"${cur('jewellery.html')}>Jewellery</a><a href="about.html"${cur('about.html')}>The House of Jewelux edit</a><a href="blog.html"${cur('blog.html')}>Journal</a>`;
  header.innerHTML=`<button class="shared-menu-button" type="button" aria-expanded="false" aria-controls="shared-mobile-nav" aria-label="Open menu">☰</button><a href="index.html" class="page-logo"><img src="assets/jewelux-wordmark-white.webp" alt="House of Jewelux home"></a><nav class="shared-nav" aria-label="Main navigation">${links}</nav><div class="shared-actions"><button type="button" id="shared-search-open" aria-label="Search products">⌕</button><button type="button" id="shared-wishlist-open" aria-label="View wishlist">♡ <span data-wishlist-count hidden>0</span></button><a href="account.html" class="account-link" aria-label="My account"${cur('account.html')}>Account</a><a href="cart.html" class="bag-link"${cur('cart.html')}>Bag <span data-count hidden>0</span></a></div><nav id="shared-mobile-nav" class="shared-mobile-nav" aria-label="Mobile navigation" hidden>${links}<a href="account.html"${cur('account.html')}>Account</a><a href="info.html?topic=contact">Contact</a></nav>`;
  const menu=header.querySelector('.shared-menu-button'),mobile=header.querySelector('#shared-mobile-nav');
  const setMenu=open=>{mobile.hidden=!open;menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');};
@@ -15,7 +15,7 @@ if(header){
  header.querySelector('#shared-search-open').addEventListener('click',()=>{
   content.innerHTML='<h2>Search the collection</h2><label for="shared-search">Piece name or metal tone</label><input id="shared-search" type="search" autocomplete="off" placeholder="Try “gold” or “ring”"><div class="shared-results" aria-live="polite"></div>';
   const input=content.querySelector('input'),results=content.querySelector('.shared-results');
-  input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();const hits=products.filter(p=>(p.name+' '+p.color+' '+(p.kind||'')).toLowerCase().includes(q));results.innerHTML=!q?'':hits.length?hits.map(p=>`<a href="product.html?id=${p.id}">${p.name} <span>${p.color} · ${p.price>0?money(p.price):'Price on discussion'}</span></a>`).join('')+`<a href="jewellery.html?q=${encodeURIComponent(q)}">See all results ↗</a>`:'<p>No results found.</p>';});
+  input.addEventListener('input',()=>{const q=input.value.trim();const hits=searchProducts(q);results.innerHTML=!q?'':hits.length?hits.map(p=>`<a href="product.html?id=${p.id}">${p.name} <span>${p.color} · ${p.price>0?money(p.price):'Price on discussion'}</span></a>`).join('')+`<a href="jewellery.html?q=${encodeURIComponent(q)}">See all results ↗</a>`:'<p>No exact match. <a href="info.html?topic=contact">Ask us on WhatsApp</a> or <a href="jewellery.html">view all jewellery</a>.</p>';});
   input.addEventListener('keydown',e=>{if(e.key==='Enter'&&input.value.trim())location.href=`jewellery.html?q=${encodeURIComponent(input.value.trim())}`;});
   dialog.showModal();input.focus();
  });
