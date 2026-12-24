@@ -1,4 +1,4 @@
-import { bagOrderLines, onlineOrdering, orderTotals, setOrderLink, showMoney, totalsMarkup } from './ordering.js';
+import { bagOrderLines, onlineOrdering, orderTotals, setOrderLink, showMoney, totalsMarkup } from './ordering.js?v=thanks-1';
 
 (() => {
   const params=new URLSearchParams(location.search);

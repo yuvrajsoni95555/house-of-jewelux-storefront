@@ -143,3 +143,11 @@ body .store-footer__base a{background:#fff;color:#111}
 /* Cut-out product photos used as Journal covers are shown whole. */
 .post-cover,.post-hero{background:#f5f2ed}
 .post-cover img[src^="jewels/"],.post-hero img[src^="jewels/"]{box-sizing:border-box;padding:8%;object-fit:contain;object-position:center}
+
+.store-footer__social{display:grid;grid-template-columns:repeat(2,max-content);gap:0 28px;margin-top:12px}
+.store-footer__social a{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.store-footer__social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.thanks-items{max-width:520px;margin:28px 0;padding:0;list-style:none}
+.thanks-items li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #ddd}
+.thanks-totals{max-width:520px}
+.thanks-totals p{display:flex;justify-content:space-between;gap:20px}

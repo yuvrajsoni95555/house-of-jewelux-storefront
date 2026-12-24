@@ -42,6 +42,17 @@ export function setOrderLink(link, lines) {
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
+  if (!orders.has(link)) link.addEventListener('click', () => showThanks(link));
+  orders.set(link, lines);
+}
+
+const orders = new WeakMap();
+// WhatsApp opens in its own tab, so this tab moves on to the thank you page. "Enquire" links stay put.
+function showThanks(link) {
+  if (!link.textContent.trim().startsWith('Order')) return;
+  const lines = orders.get(link).map(({ name, size, quantity, price }) => ({ name, size, quantity, price }));
+  try { sessionStorage.setItem('jewelux-whatsapp-order', JSON.stringify({ url: link.href, lines })); } catch {}
+  setTimeout(() => location.assign('thank-you.html'), 300);
 }
 
 export function bagOrderLines() {

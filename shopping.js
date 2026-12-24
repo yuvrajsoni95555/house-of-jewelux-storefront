@@ -1,4 +1,4 @@
-import { bagOrderLines, onlineOrdering, orderTotals, setOrderLink, totalsMarkup } from './ordering.js';
+import { bagOrderLines, onlineOrdering, orderTotals, setOrderLink, totalsMarkup } from './ordering.js?v=thanks-1';
 
 if (document.body.dataset.page === 'cart') {
   let online = false;
