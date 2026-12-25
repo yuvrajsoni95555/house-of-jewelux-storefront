@@ -1,0 +1,68 @@
+/* Jaipur cream theme: warm white, soft sandstone yellow and light brown. Loaded last on every page. */
+html:root:root{--ivory:#fdf9f1;--card:#fffefa;--sand:#fbefdc;--sand-deep:#f5e3c8;--line:#eddcc1;--rule:#eddcc1;--brown:#7b5b43;--ink:#7b5b43;--muted:#755c49;--paper:#fdf9f1;--bone:#fbefdc;--night:#fbefdc;--accent:#a98467;--tan:linear-gradient(100deg,#cfb39a,#dcc5b0 50%,#c8a98d);--soft:0 2px 4px #8a5f380d,0 16px 34px #8a5f381a}
+html body{background:var(--ivory);color:var(--muted)}
+html body main,html body .page-main{background:var(--ivory)!important;color:var(--muted)!important}
+html body :is(h1,h2):not(#a):not(#b):not(#c),html body :is(h1,h2) *:not(#a):not(#b):not(#c){font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important;color:var(--brown)!important;text-wrap:balance}
+html body :is(h3,strong,summary,legend,label,dt){color:var(--brown)}
+::selection{background:#ecd3b4;color:#4f3828}
+html body :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+
+/* Header */
+html body .page-header,html body .page-header .shared-mobile-nav{background:var(--ivory)!important;color:var(--muted)!important;border-color:var(--line)!important}
+html body .page-header :is(a,button){color:var(--muted)}
+html body .page-header nav a:is(:hover,[aria-current=page]){color:var(--brown)}
+html body .page-logo,html body .store-footer__brand>a{display:block;position:relative;width:max-content;max-width:100%}
+html body :is(.page-logo,.store-footer__brand>a) img{opacity:0}
+html body :is(.page-logo,.store-footer__brand>a)::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#7b5b43,#a98467 50%,#7b5b43);-webkit-mask:url(assets/jewelux-wordmark-white.webp) center/contain no-repeat;mask:url(assets/jewelux-wordmark-white.webp) center/contain no-repeat}
+
+/* Buttons */
+html body :is(.button,.btn,.button--dark,.btn--dark,.button--light,.empty-state button,.product-photo-dialog button){border:0!important;border-radius:99px!important;background:var(--tan)!important;color:#4f3828!important;box-shadow:0 8px 22px #a9846740;transition:transform .25s,box-shadow .25s}
+html body :is(.btn--line,.btn--ghost,.btn[aria-pressed],.button[aria-pressed]){background:var(--card)!important;border:1px solid #cfb39a!important;box-shadow:none}
+html body :is(.button,.btn):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 28px #a9846766}
+html body :is(.chips button,.collection-selector a,.stores a,.filter,.choice){border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--muted)}
+html body :is(.chips button[aria-pressed=true],.chips button.active,.collection-selector a:hover,.collection-selector a:focus-visible,.stores a[aria-current=page],.size-option input:checked+span){background:var(--tan)!important;border-color:#cfb39a;color:#4f3828!important}
+html body :is(input:not([type=radio]):not([type=checkbox]),select,textarea){border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--brown)}
+
+/* Home hero */
+.theme-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;min-height:540px;padding:40px clamp(18px,7vw,110px);background:radial-gradient(circle at 74% 45%,#fffdf8 0,#fffdf8cc 22%,#fffdf800 46%),url(assets/jaipur-arcade.svg) bottom/cover no-repeat,linear-gradient(115deg,var(--ivory),#fcf2e0 55%,#f5dfbe)}
+.theme-hero--men{background:radial-gradient(circle at 74% 45%,#fffdf8 0,#fffdf8cc 22%,#fffdf800 46%),url(assets/jaipur-arcade.svg) bottom/cover no-repeat,linear-gradient(115deg,var(--ivory),#faecd4 55%,#f0d3aa)}
+.theme-hero h2{margin:0;font-size:clamp(2.9rem,6vw,5rem);line-height:1.05!important}
+.theme-hero p{max-width:34ch;margin:18px 0 30px;font-size:1.06rem}
+.theme-hero .btn{margin:0;font-size:1rem;letter-spacing:0;text-transform:none}
+.theme-hero img{width:100%;height:clamp(300px,42vw,470px);object-fit:contain;filter:drop-shadow(0 10px 10px #8a5f3824) drop-shadow(0 34px 34px #8a5f3830)}
+
+/* Surfaces and cards */
+html body .band--dark{background:var(--sand);color:var(--muted)}
+html body :is(.edit-intro,.edit-showcase-intro,.edit-selection,.split){background:var(--ivory);color:var(--muted)}
+html body .edit-intro{background:radial-gradient(ellipse at 82% 62%,#fffdf8f2 0,#fffdf8d9 24%,#fffdf800 48%),url(assets/jaipur-arcade.svg) bottom/cover no-repeat,linear-gradient(115deg,var(--ivory),#fcf2e0 55%,#f5dfbe)}
+html body :is(.edit-manifesto,.edit-owner,.edit-care){background:var(--sand);color:var(--muted)}
+html body :is(.edit-intro__copy p,.edit-manifesto__copy p,.edit-care__copy p,.edit-owner__copy p,.edit-card__index,.piece p,.piece .piece__price,.eyebrow):not(#a){color:var(--muted)!important}
+html body #post :is(p,li){color:var(--muted)}
+html body .edit-owner__portrait{border-radius:24px;box-shadow:var(--soft)}
+html body .edit-manifesto__art{background:var(--sand-deep)}
+html body :is(.art,.edit-card__art,.split__art,.cart-photo,.product-thumbnails button,.post-cover,.post-hero){background:linear-gradient(160deg,var(--ivory),var(--sand));border-radius:16px}
+html body .piece a,html body .cats a,html body .edit-card{padding:12px 12px 18px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--soft);transition:box-shadow .25s}
+html body :is(.piece a,.cats a,.edit-card):hover{box-shadow:0 4px 8px #8a5f3812,0 24px 46px #8a5f3829}
+html body .cats a{text-align:center}
+html body .cats a>span:last-child{font-size:var(--fs-md);letter-spacing:0;text-transform:none}
+html body :is(.art,.edit-card__art) img{filter:drop-shadow(0 12px 10px #8a5f3830)}
+html body :is(.assure,.toolbar,.detail details,.cart-line,.thanks-items li){border-color:var(--line)}
+html body :is(.cart-summary,.checkout-notice,.shared-dialog,.info-dialog,.product-photo-dialog,.analytics-choices,.analytics-choices button){background:var(--card)!important;color:var(--muted)!important;border-color:var(--line)}
+html body :is(.cart-summary,.checkout-notice,.shared-dialog,.analytics-choices){border-radius:20px;box-shadow:var(--soft)}
+html body .cart-summary p{color:var(--muted)!important}
+html body .product-zoom>span:last-child{border-radius:99px;background:var(--card);color:var(--brown)}
+html body .product-thumbnails button{border:1px solid var(--line)}
+html body .product-thumbnails button[aria-pressed=true]{border:2px solid var(--brown)}
+html body :is(.shared-dialog,.product-photo-dialog,.analytics-choices)::backdrop{background:#7b5b4366}
+html body .toast{background:var(--card);color:var(--brown);border-radius:99px}
+
+/* Footer */
+html body .store-footer{background:var(--sand-deep);color:#6b513e}
+html body .store-footer :is(a,p,h2,.store-footer__tag,.store-footer__contact a,.store-footer__brand p:last-child a):not(#a){color:#6b513e}
+html body .store-footer a:hover{color:#4f3828}
+html body .store-footer :is(h2,.store-footer__contact),html body .store-footer__base{border-color:#dfc6a2}
+html body .store-footer h2:not(#a):not(#b):not(#c){font-size:1.4rem!important;letter-spacing:0!important;text-transform:none}
+html body .store-footer__wave path{fill:var(--ivory)}
+html body .store-footer .store-footer__base a:not(#a){background:var(--tan);color:#4f3828}
+@media(max-width:700px){.theme-hero{grid-template-columns:1fr;text-align:center;padding-block:28px 64px}.theme-hero img{order:-1;height:290px}.theme-hero p{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){html body :is(.button,.btn,.piece a,.cats a,.edit-card){transition:none}html body :is(.button,.btn):not(:disabled):hover{transform:none}}

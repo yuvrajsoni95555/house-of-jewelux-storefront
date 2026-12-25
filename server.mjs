@@ -45,7 +45,7 @@ if(process.argv.includes('--publish')){await publish(await validateContent(store
 
 if((process.env.RIVANE_ADMIN_PASSWORD||'').length<16)throw new Error('Set RIVANE_ADMIN_PASSWORD to a unique password of at least 16 characters.');
 const handle=createAdmin({store,password:process.env.RIVANE_ADMIN_PASSWORD,origin});
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.otf':'font/otf','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.otf':'font/otf','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 const publicFile=name=>/^[a-z0-9-]+\.(html|js|css)$/.test(name)||/^assets\/[A-Za-z0-9_.-]+$/.test(name)||/^jewels\/[a-z0-9-]+\.(webp|js|css)$/.test(name)||name==='data/site.js'||name==='sitemap.xml'||name==='robots.txt';
 http.createServer(async(req,res)=>{
  const url=new URL(req.url,origin);
