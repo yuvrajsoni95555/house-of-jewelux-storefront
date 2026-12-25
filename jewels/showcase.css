@@ -362,3 +362,14 @@ dialog::backdrop{background:#090807b8}
 @media(max-width:700px){.feature-shade{background:radial-gradient(circle at 50% 34%,#fffdf8 0,#fffdf8b3 30%,#fffdf800 62%),linear-gradient(0deg,#fdf9f1e6 20%,#fdf9f100 55%)}}
 .gesture-tip:after{background:#cfb39a}
 .explore:focus-visible{outline-color:#7b5b43}
+/* Recessed arches behind the piece, so it stands forward of the wall. */
+.feature-shade:before,.feature-shade:after{content:"";position:absolute;left:var(--x,70.5%);transform:translateX(-50%);border-radius:999px 999px 0 0}
+.feature-shade:before{width:min(46%,82vh);top:9%;bottom:12%;background:linear-gradient(180deg,#eadccb,#f5ebde 70%,#fbf5ea);box-shadow:inset 0 26px 50px #7d614959,inset 22px 0 40px #7d614933,inset -10px 0 26px #7d614926,0 0 0 9px #fffaf0cc,0 24px 50px #7d614926}
+.feature-shade:after{width:min(35%,62vh);top:19%;bottom:12%;background:radial-gradient(ellipse at 50% 55%,#fffdf8,#f7eee1 60%,#e8d9c7);box-shadow:inset 0 22px 44px #7d614959,inset 16px 0 30px #7d614930,0 0 0 5px #fff6e6b3}
+.feature-word{background:none!important;color:#a9846759!important;-webkit-text-fill-color:currentColor}
+.feature-art,[data-piece] .feature-art{filter:drop-shadow(0 6px 5px #6b452633) drop-shadow(-14px 34px 26px #6b45264d)}
+@media (max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .feature-shade{--x:50%}
+ .feature-shade:before{width:78%;top:10%;bottom:50%}
+ .feature-shade:after{width:58%;top:17%;bottom:50%}
+}

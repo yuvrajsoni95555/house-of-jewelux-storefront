@@ -58,3 +58,6 @@ html body .store-footer h2:not(#a):not(#b):not(#c){font-size:1.4rem!important;le
 html body .store-footer__wave path{fill:var(--ivory)}
 html body .store-footer .store-footer__base a:not(#a){background:var(--tan);color:#4f3828}
 @media(prefers-reduced-motion:reduce){html body :is(.button,.btn,.piece a,.cats a,.edit-card){transition:none}html body :is(.button,.btn):not(:disabled):hover{transform:none}}
+/* Depth behind each product photo */
+html body :is(.art,.edit-card__art,.split__art,.cart-photo,.product-thumbnails button,.post-cover,.post-hero){background:radial-gradient(ellipse at 50% 46%,#fffdf8 0,#f9f0e3 52%,#ecdfce 100%);box-shadow:inset 0 14px 30px #7d61492b,inset 0 -8px 20px #7d614914}
+html body :is(.art,.edit-card__art,.split__art,.post-cover,.post-hero) img{filter:drop-shadow(0 4px 4px #6b45262e) drop-shadow(-8px 20px 16px #6b452647)}
