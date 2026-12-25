@@ -69,6 +69,6 @@ html body :is(.piece,.product-zoom) .art img{position:relative}
 html body :is(.btn--line,.btn--ghost):not([aria-pressed]){background:#5a2430!important;border-color:#5a2430!important;color:#fdf9f1!important}
 /* Silent film above the home page footer */
 .film{position:relative;margin:clamp(20px,3vw,40px) 0 clamp(28px,3vw,44px)}
-.film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1c1a19}
+.film video{display:block;width:100%;aspect-ratio:21/10;object-fit:cover;background:#1c1a19}
 .film button{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#fffefae6;color:#5a2430;font:600 13px "DM Sans",sans-serif;cursor:pointer}
 .film button:focus-visible{outline:2px solid #fff;outline-offset:2px}
