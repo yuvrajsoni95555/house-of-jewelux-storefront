@@ -16,7 +16,7 @@ const collection = [
  ['07-canary','CANARY','Canary Cufflinks','Clear baguettes trace all eight sides of each canary-yellow centre stone.','Cufflinks','Midnight Blue']
 ].map(([src,word,name,desc,kind,tone])=>{
  const slug=src.slice(3);
- return {slug,word,name,desc,kind,tone,link:'product.html?id='+(slug==='rose-weave'?'weave':slug),src:url((slug==='facet'?'10-facet-rose-link':slug==='lion-pendant'?'lion-pendant-glow':src)+'.webp'),room:url(src+'-room.webp')};
+ return {slug,word,name,desc,kind,tone,link:'product.html?id='+(slug==='rose-weave'?'weave':slug),src:url((slug==='facet'?'10-facet-rose-link':slug==='lion-pendant'?'lion-pendant-glow':src)+'.webp'),room:url('../assets/jaipur-arcade.svg')};
 });
 const N=collection.length, total=number(N-1);
 // One foreground ensures that two cutouts or display words can never overlap.
@@ -183,7 +183,7 @@ class RivaneJewels extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'})}
  connectedCallback(){
    const root=this.shadowRoot;
-   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=ux-1')+'">';
+   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=jaipur-1')+'">';
    this.active=-1;this.frame=0;
    this.style.setProperty('--track-size', (100 + 112.5*(N-1))+'svh');
    this.motion=matchMedia('(prefers-reduced-motion: reduce)');
