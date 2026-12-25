@@ -8,7 +8,7 @@
 <style>rivane-jewels[hero-only]:is(:not(:defined),[data-styles-pending]){display:block;min-height:max(360px,calc(100svh - var(--bar,76px)));background:#fcf2e0}</style>
 <link rel="icon" href="assets/jewelux-hj-favicon.png" type="image/png" sizes="128x128">
 <link rel="stylesheet" href="styles.css?v=jaipur-1"><link rel="stylesheet" href="pages.css?v=jewel-1"><link rel="stylesheet" href="responsive.css?v=jewel-1"><link rel="stylesheet" href="footer.css?v=jewel-1"><link rel="stylesheet" href="experience.css?v=jewel-1"><link rel="stylesheet" href="luxe.css?v=jewel-1"><link rel="stylesheet" href="brand-theme.css?v=jewel-1"><link rel="stylesheet" href="store.css?v=social-1"><link rel="stylesheet" href="collections.css?v=3">
-<link rel="canonical" href="https://houseofjewelux.com/"><meta property="og:type" content="website"><meta property="og:title" content="House of Jewelux | Where Elegance Becomes Eternal"><meta property="og:description" content="Explore the House of Jewelux jewellery collection."><meta property="og:image" content="https://houseofjewelux.com/assets/jewelux-share-banner.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"House of Jewelux","url":"https://houseofjewelux.com/","sameAs":["https://www.instagram.com/houseofjewelux/","https://www.youtube.com/@house_of_jewelux","https://www.facebook.com/houseofjewelux","https://www.pinterest.com/houseofjewelux/"],"logo":"https://houseofjewelux.com/assets/jewelux-stacked-black.webp"}</script><link rel="stylesheet" href="analytics.css?v=ux-1"><script src="analytics.js?v=ux-1" defer></script><link rel="stylesheet" href="theme.css?v=jaipur-8"></head>
+<link rel="canonical" href="https://houseofjewelux.com/"><meta property="og:type" content="website"><meta property="og:title" content="House of Jewelux | Where Elegance Becomes Eternal"><meta property="og:description" content="Explore the House of Jewelux jewellery collection."><meta property="og:image" content="https://houseofjewelux.com/assets/jewelux-share-banner.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"House of Jewelux","url":"https://houseofjewelux.com/","sameAs":["https://www.instagram.com/houseofjewelux/","https://www.youtube.com/@house_of_jewelux","https://www.facebook.com/houseofjewelux","https://www.pinterest.com/houseofjewelux/"],"logo":"https://houseofjewelux.com/assets/jewelux-stacked-black.webp"}</script><link rel="stylesheet" href="analytics.css?v=ux-1"><script src="analytics.js?v=ux-1" defer></script><link rel="stylesheet" href="theme.css?v=jaipur-9"></head>
 <body data-page="home">
 <header class="page-header"></header>
 <main>
@@ -20,6 +20,20 @@
 
 
 <section class="assure"><a href="info.html?topic=returns"><strong>3-day returns</strong><span>On unused pieces</span></a><a href="info.html?topic=size"><strong>Size guide</strong><span>Measure at home</span></a><a href="info.html?topic=care"><strong>Care</strong><span>Keep the shine</span></a><a href="info.html?topic=contact"><strong>Talk to us</strong><span>Call for advice</span></a></section>
+<section class="film" aria-label="Jewellery being made"><video muted loop playsinline preload="none" poster="assets/jewellery-film-poster.webp"><source src="assets/jewellery-film-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/jewellery-film.mp4" type="video/mp4"></video><button type="button" aria-label="Play video">Play</button></section>
+<script>
+(()=>{
+ const film=document.querySelector('.film'),video=film.querySelector('video'),button=film.querySelector('button');
+ let stopped=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const label=()=>{button.textContent=video.paused?'Play':'Pause';button.setAttribute('aria-label',button.textContent+' video')};
+ const play=()=>video.play().catch(label);
+ video.muted=true;
+ video.addEventListener('play',label);video.addEventListener('pause',label);
+ button.addEventListener('click',()=>{stopped=!video.paused;stopped?video.pause():play()});
+ // Loads and plays only while the film is on screen.
+ new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)video.pause();else if(!stopped)play()},{threshold:.2}).observe(film);
+})();
+</script>
 </main>
 <footer class="store-footer">
  <svg class="store-footer__wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0H1440V22C1360 36 1260 46 1190 41 1050 29 900 25 720 25 470 25 200 19 0 0Z"/></svg>
