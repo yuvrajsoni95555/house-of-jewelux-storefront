@@ -64,6 +64,7 @@ html body :is(.art,.edit-card__art,.split__art,.cart-photo,.product-thumbnails b
 html body :is(.art,.edit-card__art,.split__art,.post-cover,.post-hero) img{filter:drop-shadow(0 4px 4px #6b45262e) drop-shadow(-8px 20px 16px #6b452647)}
 /* Pure white behind every product photo */
 html body :is(.piece .art,.product-zoom .art,.product-thumbnails button,.cart-photo){background:#fff;box-shadow:none}
+html body :is(.piece,.product-zoom) .art img{filter:brightness(.93) contrast(1.18) saturate(1.08) drop-shadow(0 3px 3px #3a251a40) drop-shadow(0 14px 14px #3a251a40)}
 /* Burgundy, the second colour: second button and footer */
 html body :is(.btn--line,.btn--ghost):not([aria-pressed]){background:#77233c!important;border-color:#77233c!important;color:#fdf9f1!important}
 /* Silent film above the home page footer */

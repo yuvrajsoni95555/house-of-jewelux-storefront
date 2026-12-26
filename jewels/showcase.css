@@ -352,7 +352,8 @@ dialog::backdrop{background:#090807b8}
 .feature-word{background:none!important;color:#a9846740!important;-webkit-text-fill-color:currentColor}
 .feature-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;color:#7b5b43;text-shadow:none}
 .feature-body,.feature-tag,.feature-meta,.feature .micro{color:#755c49;text-shadow:none}
-.feature-art,[data-piece] .feature-art{filter:drop-shadow(0 6px 5px #6b452633) drop-shadow(0 30px 26px #6b45264d)}
+/* The photos have light midtones, so deepen them on the white slide. */
+.feature-art,[data-piece] .feature-art{filter:brightness(.9) contrast(1.25) saturate(1.12) drop-shadow(0 5px 4px #3a251a59) drop-shadow(0 26px 22px #3a251a59)}
 .feature-copy a{border:0!important;border-radius:99px;background:linear-gradient(100deg,#cfb39a,#dcc5b0 50%,#c8a98d)!important;color:#4f3828!important;box-shadow:0 8px 22px #a9846740}
 .feature-controls button{border-color:#cfb39a;background:#fffefa;color:#755c49;border-radius:99px}
 .drag-cursor{border-color:#cfb39a!important;background:#fffefad9!important;color:#7b5b43!important}
