@@ -17,9 +17,9 @@ function loadClerk(){
 (async()=>{
  const root=document.querySelector('#account');if(!root)return;
  const intro=(t,p)=>`<div class="page-intro"><p class="eyebrow">House of Jewelux / ACCOUNT</p><h1>${t}</h1><p>${p}</p></div>`;
- root.innerHTML=intro('MY<br><em>ACCOUNT.</em>','Loading…');
+ root.innerHTML=intro('My account','Loading…');
  let clerk;try{clerk=await loadClerk();}catch(err){clerk=null;}
- if(!clerk){root.innerHTML=intro('MY<br><em>ACCOUNT.</em>','Account sign-in is temporarily unavailable. You can still browse jewellery and <a href="info.html?topic=contact">contact us about an order</a>.');return;}
+ if(!clerk){root.innerHTML=intro('My account','Account sign-in is temporarily unavailable. You can still browse jewellery and <a href="info.html?topic=contact">contact us about an order</a>.');return;}
  const render=()=>{
   if(clerk.isSignedIn){
    const u=clerk.user,name=u.firstName||u.primaryEmailAddress?.emailAddress||'there',order=(()=>{try{return JSON.parse(localStorage.getItem('rivane-last-order'));}catch{return null;}})();

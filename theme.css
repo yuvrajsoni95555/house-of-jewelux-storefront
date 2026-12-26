@@ -1,5 +1,5 @@
-/* Ivory and white with maroon; no pink areas. Loaded last on every page. */
-html:root:root{--ivory:#fcf9f6;--white:#fff;--shell:#f6f0ea;--maroon:#702638;--ink:#302628;--muted:#5e4b4f;--card:var(--white);--sand:var(--shell);--sand-deep:var(--shell);--line:#e6dcd4;--rule:#e6dcd4;--brown:var(--ink);--paper:var(--ivory);--bone:var(--shell);--night:var(--shell);--accent:var(--maroon);--soft:0 2px 4px #3026280a,0 14px 30px #30262812}
+/* Peach page, white behind products, maroon buttons and footer. Loaded last on every page. */
+html:root:root{--ivory:#ffefe4;--white:#fff;--shell:#ffefe4;--maroon:#702638;--ink:#302628;--muted:#5e4b4f;--card:var(--white);--sand:var(--shell);--sand-deep:var(--shell);--line:#ecd6c8;--rule:#ecd6c8;--brown:var(--ink);--paper:var(--ivory);--bone:var(--shell);--night:var(--shell);--accent:var(--maroon);--soft:0 2px 4px #3026280a,0 14px 30px #30262812}
 html body{background:var(--ivory);color:var(--muted)}
 html body main,html body .page-main{background:var(--ivory)!important;color:var(--muted)!important}
 html body :is(h1,h2):not(#a):not(#b):not(#c),html body :is(h1,h2) *:not(#a):not(#b):not(#c){font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important;color:var(--brown)!important;text-wrap:balance}
@@ -39,7 +39,7 @@ html body :is(.piece a,.cats a,.edit-card):hover{box-shadow:0 4px 8px #30262812,
 html body .cats a{text-align:center}
 html body .cats a>span:last-child{font-size:var(--fs-md);letter-spacing:0;text-transform:none}
 html body :is(.art,.edit-card__art) img{filter:drop-shadow(0 12px 10px #30262830)}
-html body :is(.assure,.toolbar,.detail details,.cart-line,.thanks-items li){border-color:var(--line)}
+html body :is(.toolbar,.detail details,.cart-line,.thanks-items li){border-color:var(--line)}
 html body :is(.cart-summary,.checkout-notice,.shared-dialog,.info-dialog,.product-photo-dialog,.analytics-choices,.analytics-choices button){background:var(--card)!important;color:var(--muted)!important;border-color:var(--line)}
 html body :is(.cart-summary,.checkout-notice,.shared-dialog,.analytics-choices){border-radius:20px;box-shadow:var(--soft)}
 html body .cart-summary p{color:var(--muted)!important}
@@ -53,7 +53,7 @@ html body .toast{background:var(--card);color:var(--brown);border-radius:99px}
 html body .store-footer{background:var(--maroon);color:var(--ivory)}
 html body .store-footer :is(a,button,p,h2,.store-footer__tag,.store-footer__contact a,.store-footer__brand p:last-child a):not(#a){color:var(--ivory)}
 html body .store-footer :is(a,button):not(#a):hover{color:#fff;text-decoration:underline}
-html body .store-footer :is(h2,.store-footer__contact),html body .store-footer__base{border-color:#fcf9f633}
+html body .store-footer :is(h2,.store-footer__contact),html body .store-footer__base{border-color:#ffefe433}
 html body .store-footer h2:not(#a):not(#b):not(#c){color:var(--ivory)!important;font-size:1.4rem!important;letter-spacing:0!important;text-transform:none}
 html body .store-footer .store-footer__brand>a::before{background:var(--ivory)}
 html body .store-footer__wave path{fill:var(--ivory)}
@@ -68,5 +68,73 @@ html body :is(.piece,.product-zoom) .art img{filter:drop-shadow(0 3px 3px #30262
 /* Silent film above the home page footer */
 .film{position:relative;margin:clamp(20px,3vw,40px) 0 clamp(28px,3vw,44px)}
 .film video{display:block;width:100%;aspect-ratio:21/10;object-fit:cover;background:#1c1a19}
-.film button{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#ffffffe6;color:var(--maroon);font:600 13px "DM Sans",sans-serif;cursor:pointer}
-.film button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* Our promise, above the film */
+html body .story{padding:clamp(48px,6vw,96px) var(--gut);background:#ffefe4;color:#50423a;text-align:center}
+html body .story h2:not(#a):not(#b):not(#c){margin:0 0 20px;color:#50423a!important;font:400 clamp(24px,3.1vw,46px)/1.25 'DM Sans',Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
+html body .story p{max-width:62em;margin:0 auto;font-size:clamp(16px,1.4vw,22px);line-height:1.6;text-wrap:balance}
+html body .story__logo{display:block;width:clamp(150px,13vw,240px);aspect-ratio:1344/373;margin:28px auto 0;background:var(--maroon);-webkit-mask:url(assets/jewelux-wordmark-white.webp) center/contain no-repeat;mask:url(assets/jewelux-wordmark-white.webp) center/contain no-repeat}
+html body .story+.film{margin-top:0}
+
+/* One page edge from phone to TV */
+html:root:root{--gut:max(clamp(16px,5vw,80px),calc((100vw - 1720px)/2))}
+html body :is(.page-header,.band,.store-footer,.edit-intro,.edit-selection,.edit-care,.edit-owner){padding-inline:var(--gut)}
+html body .page-main:not(.info-page){max-width:none;padding-inline:var(--gut)}
+html body [hidden]{display:none!important}
+@media(min-width:1800px){html:root:root{--fs-xs:14px;--fs-sm:16px;--fs-md:18px;--fs-lg:26px;--fs-xl:36px}}
+@media(min-width:2400px){html:root:root{--gut:calc((100vw - 2200px)/2);--fs-xs:17px;--fs-sm:20px;--fs-md:22px;--fs-lg:32px;--fs-xl:44px}}
+
+/* Cards in a row share one height; shadows are not cut */
+html body .piece,html body :is(.piece a,.cats a,.edit-card){height:100%;box-sizing:border-box}
+html body :is(.piece .art,.edit-card__art){overflow:visible}
+html body .piece p{font-size:var(--fs-sm)}
+html body :is(.cats .art,.edit-card__art,.post-cover,.post-hero){background:#fff}
+html body :is(.post-cover,.post-hero){border:1px solid var(--line)}
+html body .edit-card__art--duet img{width:88%;height:88%;object-position:center}
+
+/* Shop filters */
+html body .toolbar{align-items:end}
+html body .toolbar .chips{flex:1 1 100%}
+html body .toolbar label{display:grid;gap:6px;flex:0 1 180px;font-size:var(--fs-sm)}
+html body .toolbar label:has(input){flex:1 1 200px}
+html body .toolbar :is(input,select){width:100%;box-sizing:border-box}
+@media(max-width:600px){html body .toolbar label{flex:1 1 calc(50% - 8px);min-width:0}html body .toolbar label:has(input){flex-basis:100%}}
+
+/* Page details */
+html body .detail+h2{margin:0 0 24px}
+html body .related h2{margin:0 0 24px}
+html body .checkout-page>.text-link{display:inline-block;margin-bottom:28px}
+html body main .chips:not(.toolbar *){margin-bottom:28px}
+html body .journal-grid--list{row-gap:44px}
+html body .contact-card{max-width:none;border-radius:16px;background:var(--white)}
+html body .contact-big{font-size:clamp(22px,2.4vw,32px);line-height:1.25;letter-spacing:-.01em;word-spacing:normal}
+html body .policy-summary p{border:1px solid var(--line);border-radius:16px;background:var(--white)}
+html body .info-nav a{border-radius:99px}
+html body .info-topics summary{border-radius:12px;background:var(--white)}
+html body:has(.edit-care) .store-footer__wave path{fill:var(--sand)}
+@media(max-width:600px){html body .order-actions>*{width:100%;box-sizing:border-box;margin-inline:0;text-align:center}}
+/* Reading pages: one centred column at every size */
+html body :is(.band.prose,.page-main.info-page){box-sizing:border-box;max-width:calc(860px + 2*clamp(16px,5vw,80px));margin-inline:auto;padding-inline:clamp(16px,5vw,80px)}
+@media(min-width:2400px){html body :is(.band.prose,.page-main.info-page){max-width:1400px}}
+html body .page-header .page-logo{padding-block:11px}
+html body .page-header .page-logo::before{inset:11px 0}
+/* Peach everywhere except behind products */
+html body .page-header,html body .page-header .shared-mobile-nav{background:var(--ivory)!important}
+html body .edit-intro{background:var(--ivory)}
+html body .edit-manifesto__art{background:#fff}
+/* Bag */
+html body .cart-photo img{object-fit:contain!important}
+html body .cart-summary p:has(>strong){display:flex;justify-content:space-between;gap:12px}
+html body .cart-summary .button{display:block;text-align:center}
+@media(max-width:600px){html body #checkout-enquiry{display:block;text-align:center}}
+/* Eight categories: 2, 4 or 8 across, never a lone card */
+html body .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){html body .cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1400px){html body .cats{grid-template-columns:repeat(8,minmax(0,1fr))}}
+html body .art--soon{align-content:center;gap:10px;color:var(--maroon)}
+html body .art--soon svg{width:46%;height:auto}
+html body .art--soon small{font-size:var(--fs-sm)}
+html body #page-products>p{grid-column:1/-1}
+/* Navigation one step darker than the page */
+html body .page-header,html body .page-header .shared-mobile-nav{background:#fbdcc9!important;border-color:#eec6b0!important}
+html body .page-header :is(a,button){color:var(--ink);font-weight:500}

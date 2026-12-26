@@ -346,22 +346,22 @@ dialog::backdrop{background:#090807b8}
 .feature-controls{display:none}
 
 /* Ivory and maroon for the slideshow; layout and motion stay the same. */
-:host{background:#fcf9f6;color:#5e4b4f}
-.feature{background:#fcf9f6!important;color:#5e4b4f!important}
+:host{background:#ffefe4;color:#5e4b4f}
+.feature{background:#ffefe4!important;color:#5e4b4f!important}
 .feature:focus-visible,.feature-controls button:focus-visible{outline-color:#702638}
-.feature-shade{background:url(../assets/maroon-satin.webp?v=2) center/100% 100% no-repeat;filter:drop-shadow(0 0 18px #30262833)}
-.feature-word{background:none!important;color:#fcf9f62b!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
+.feature-shade{background:url(../assets/maroon-satin.webp?v=3) center/100% 100% no-repeat;filter:drop-shadow(0 0 18px #30262833)}
+.feature-word{background:none!important;color:#ffefe42b!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
 .feature-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;color:#302628;text-shadow:none}
 .feature-body,.feature .micro{color:#5e4b4f;text-shadow:none}
-.feature .feature-tag,.feature .feature-meta{color:#fcf9f6;text-shadow:none}
+.feature .feature-tag,.feature .feature-meta{color:#ffefe4;text-shadow:none}
 .feature-art,[data-piece] .feature-art{filter:drop-shadow(0 5px 4px #1a060c73) drop-shadow(0 24px 20px #1a060c73)}
 .feature-copy a{border:0!important;border-radius:4px;background:#702638!important;color:#fff!important;box-shadow:none}
 .feature-copy a:hover{background:#561a2a!important}
 .feature-controls button{border-color:#702638;background:#fff;color:#702638}
 .drag-cursor{border-color:#702638!important;background:#ffffffd9!important;color:#702638!important}
-.gesture-tip:after{background:#fcf9f699}
+.gesture-tip:after{background:#ffefe499}
 .explore:focus-visible{outline-color:#702638}
 @media (max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){
  .feature .feature-meta{color:#302628}
- .feature-shade{bottom:46%;background-image:url(../assets/maroon-satin-small.webp?v=2)}
+ .feature-shade{bottom:46%;background-image:url(../assets/maroon-satin-small.webp?v=3)}
 }

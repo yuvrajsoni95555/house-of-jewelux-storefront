@@ -175,7 +175,7 @@ class RivaneJewels extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'})}
  connectedCallback(){
    const root=this.shadowRoot;
-   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=maroon-2')+'">';
+   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=peach-1')+'">';
    this.active=-1;this.frame=0;
    this.style.setProperty('--track-size', (100 + 112.5*(N-1))+'svh');
    this.motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -218,7 +218,7 @@ class RivaneJewels extends HTMLElement{
        <a class="explore micro" draggable="false">Explore piece <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
      </div>
-     <p class="feature-tag micro">Where Elegance<br>Becomes Eternal</p>
+     <p class="feature-tag micro">Where Elegance<br>Becomes Eternal<br>Since 1975</p>
      <div class="feature-controls" role="group" aria-label="Slideshow controls"><button type="button" data-prev aria-label="Previous piece">←</button><button type="button" data-pause hidden>Pause</button><button type="button" data-next aria-label="Next piece">→</button></div>
      <div class="feature-meta micro"><span class="gesture-tip">Drag to explore</span><span class="feature-count"></span></div>
      <div class="drag-cursor" aria-hidden="true">← DRAG →</div>

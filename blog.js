@@ -74,7 +74,7 @@ const postCard=p=>`<article class="post-card"><a href="blog-post.html?slug=${p.s
 
  if(where==='post'){
   const root=document.querySelector('#post'),p=posts.find(x=>x.slug===params.get('slug'));
-  if(!p){root.innerHTML='<div class="page-intro"><h1>STORY NOT FOUND.</h1><a href="blog.html">Back to the journal ↗</a></div>';return;}
+  if(!p){root.innerHTML='<div class="page-intro"><h1>Story not found</h1><a href="blog.html">Back to the journal ↗</a></div>';return;}
   const title=p.seoTitle||`${p.title} | House of Jewelux Journal`,description=p.seoDescription||p.excerpt;
   document.title=title;
   const meta=(sel,make,val)=>{let el=document.querySelector(sel);if(!el){el=document.createElement('meta');make(el);document.head.append(el);}el.setAttribute('content',val);};
