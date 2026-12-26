@@ -73,7 +73,7 @@ html body :is(.piece,.product-zoom) .art img{filter:drop-shadow(0 3px 3px #30262
 html body .story{padding:clamp(48px,6vw,96px) var(--gut);background:#ffefe4;color:#50423a;text-align:center}
 html body .story h2:not(#a):not(#b):not(#c){margin:0 0 20px;color:#50423a!important;font:400 clamp(24px,3.1vw,46px)/1.25 'DM Sans',Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
 html body .story p{max-width:62em;margin:0 auto;font-size:clamp(16px,1.4vw,22px);line-height:1.6;text-wrap:balance}
-html body .story__logo{display:block;width:clamp(150px,13vw,240px);aspect-ratio:1344/373;margin:28px auto 0;background:var(--maroon);-webkit-mask:url(assets/jewelux-wordmark-white.webp) center/contain no-repeat;mask:url(assets/jewelux-wordmark-white.webp) center/contain no-repeat}
+html body .story__logo{display:block;width:clamp(36px,3vw,54px);aspect-ratio:480/315;margin:28px auto 0;background:#38261c;-webkit-mask:url(assets/jewelux-hj-white.webp) center/contain no-repeat;mask:url(assets/jewelux-hj-white.webp) center/contain no-repeat}
 html body .story+.film{margin-top:0}
 
 /* One page edge from phone to TV */
