@@ -358,8 +358,8 @@ dialog::backdrop{background:#090807b8}
 .drag-cursor{border-color:#cfb39a!important;background:#fffefad9!important;color:#7b5b43!important}
 .gesture-tip:after{background:#cfb39a}
 .explore:focus-visible{outline-color:#7b5b43}
-/* One cream shade across the whole slide: light behind the piece, deeper at the edges. */
-.feature-shade{background:radial-gradient(ellipse at 68% 48%,#fffdf8 0,#fbf5e7 42%,#f4e9ce 78%,#ecdcb8 100%)}
+/* Cream slide: pure white behind the piece, deeper at the edges. */
+.feature-shade{background:radial-gradient(ellipse at 68% 48%,#fff 0,#fff 38%,#f4e9ce 78%,#ecdcb8 100%)}
 @media (max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){
- .feature-shade{background:radial-gradient(ellipse at 50% 30%,#fffdf8 0,#fbf5e7 45%,#f4e9ce 100%)}
+ .feature-shade{background:radial-gradient(ellipse at 50% 30%,#fff 0,#fff 42%,#f4e9ce 100%)}
 }
