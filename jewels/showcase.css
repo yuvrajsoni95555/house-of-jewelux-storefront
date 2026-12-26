@@ -347,32 +347,19 @@ dialog::backdrop{background:#090807b8}
 
 /* Jaipur cream theme colours for the slideshow; layout and motion stay the same. */
 :host{background:#fdf9f1;color:#755c49}
-.feature{background:linear-gradient(115deg,#fdf9f1,#fcf2e0 55%,#f5dfbe)!important;color:#755c49!important}
+.feature{background:#fdf9f1!important;color:#755c49!important}
 .feature:focus-visible,.feature-controls button:focus-visible{outline-color:#7b5b43}
-.feature-room{background-color:#fcf2e0;background-position:center bottom!important;top:0!important;bottom:0!important}
-.feature-room:after{display:none!important}
-.feature-shade{background:radial-gradient(circle at 70% 45%,#fffdf8 0,#fffdf8b3 24%,#fffdf800 50%)}
-.feature-word{color:#c8a98d59!important;text-shadow:none!important}
+.feature-word{background:none!important;color:#a9846740!important;-webkit-text-fill-color:currentColor}
 .feature-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;color:#7b5b43;text-shadow:none}
 .feature-body,.feature-tag,.feature-meta,.feature .micro{color:#755c49;text-shadow:none}
-.feature-art,[data-piece] .feature-art{filter:drop-shadow(0 10px 10px #8a5f3824) drop-shadow(0 30px 30px #8a5f3830)}
+.feature-art,[data-piece] .feature-art{filter:drop-shadow(0 6px 5px #6b452633) drop-shadow(0 30px 26px #6b45264d)}
 .feature-copy a{border:0!important;border-radius:99px;background:linear-gradient(100deg,#cfb39a,#dcc5b0 50%,#c8a98d)!important;color:#4f3828!important;box-shadow:0 8px 22px #a9846740}
 .feature-controls button{border-color:#cfb39a;background:#fffefa;color:#755c49;border-radius:99px}
 .drag-cursor{border-color:#cfb39a!important;background:#fffefad9!important;color:#7b5b43!important}
-@media(max-width:700px){.feature-shade{background:radial-gradient(circle at 50% 34%,#fffdf8 0,#fffdf8b3 30%,#fffdf800 62%),linear-gradient(0deg,#fdf9f1e6 20%,#fdf9f100 55%)}}
 .gesture-tip:after{background:#cfb39a}
 .explore:focus-visible{outline-color:#7b5b43}
-/* Recessed arches behind the piece, so it stands forward of the wall. */
-.feature-shade:before,.feature-shade:after{content:"";position:absolute;left:var(--x,70.5%);transform:translateX(-50%);border-radius:999px 999px 0 0}
-.feature-shade:before{width:min(46%,82vh);top:9%;bottom:12%;background:linear-gradient(180deg,#eadccb,#f5ebde 70%,#fbf5ea);box-shadow:inset 0 26px 50px #7d614959,inset 22px 0 40px #7d614933,inset -10px 0 26px #7d614926,0 0 0 9px #fffaf0cc,0 24px 50px #7d614926}
-.feature-shade:after{width:min(35%,62vh);top:19%;bottom:12%;background:radial-gradient(ellipse at 50% 55%,#fffdf8,#f7eee1 60%,#e8d9c7);box-shadow:inset 0 22px 44px #7d614959,inset 16px 0 30px #7d614930,0 0 0 5px #fff6e6b3}
-.feature-word{background:none!important;color:#a9846759!important;-webkit-text-fill-color:currentColor}
-.feature-art,[data-piece] .feature-art{filter:drop-shadow(0 6px 5px #6b452633) drop-shadow(-14px 34px 26px #6b45264d)}
+/* One cream shade across the whole slide: light behind the piece, deeper at the edges. */
+.feature-shade{background:radial-gradient(ellipse at 68% 48%,#fffdf8 0,#fbf5e7 42%,#f4e9ce 78%,#ecdcb8 100%)}
 @media (max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){
- .feature-shade{--x:50%}
- .feature-shade:before{width:78%;top:10%;bottom:50%}
- .feature-shade:after{width:58%;top:17%;bottom:50%}
+ .feature-shade{background:radial-gradient(ellipse at 50% 30%,#fffdf8 0,#fbf5e7 45%,#f4e9ce 100%)}
 }
-/* Deep maroon inner arch */
-.feature-shade:after{background:radial-gradient(ellipse at 50% 58%,#8a4350,#5a2430 78%);box-shadow:inset 0 26px 50px #2b0d1580,inset 16px 0 30px #2b0d1540,0 0 0 5px #fffaf0}
-.feature-word{color:#cda58f73!important}

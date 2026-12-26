@@ -1,5 +1,5 @@
 /* Jaipur cream theme: warm white, soft sandstone yellow and light brown. Loaded last on every page. */
-html:root:root{--ivory:#fdf9f1;--card:#fffefa;--sand:#fbefdc;--sand-deep:#f5e3c8;--line:#eddcc1;--rule:#eddcc1;--brown:#7b5b43;--ink:#7b5b43;--muted:#755c49;--paper:#fdf9f1;--bone:#fbefdc;--night:#fbefdc;--accent:#a98467;--tan:linear-gradient(100deg,#cfb39a,#dcc5b0 50%,#c8a98d);--soft:0 2px 4px #8a5f380d,0 16px 34px #8a5f381a}
+html:root:root{--ivory:#fdf9f1;--card:#fffefa;--sand:#faf3e3;--sand-deep:#f4e9ce;--line:#eddcc1;--rule:#eddcc1;--brown:#7b5b43;--ink:#7b5b43;--muted:#755c49;--paper:#fdf9f1;--bone:#faf3e3;--night:#faf3e3;--accent:#a98467;--tan:linear-gradient(100deg,#cfb39a,#dcc5b0 50%,#c8a98d);--soft:0 2px 4px #8a5f380d,0 16px 34px #8a5f381a}
 html body{background:var(--ivory);color:var(--muted)}
 html body main,html body .page-main{background:var(--ivory)!important;color:var(--muted)!important}
 html body :is(h1,h2):not(#a):not(#b):not(#c),html body :is(h1,h2) *:not(#a):not(#b):not(#c){font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important;color:var(--brown)!important;text-wrap:balance}
@@ -28,7 +28,7 @@ html body :is(input:not([type=radio]):not([type=checkbox]),select,textarea){bord
 /* Surfaces and cards */
 html body .band--dark{background:var(--sand);color:var(--muted)}
 html body :is(.edit-intro,.edit-showcase-intro,.edit-selection,.split){background:var(--ivory);color:var(--muted)}
-html body .edit-intro{background:radial-gradient(ellipse at 82% 62%,#fffdf8f2 0,#fffdf8d9 24%,#fffdf800 48%),url(assets/jaipur-arcade.svg) bottom/cover no-repeat,linear-gradient(115deg,var(--ivory),#fcf2e0 55%,#f5dfbe)}
+html body .edit-intro{background:linear-gradient(115deg,var(--ivory),var(--sand-deep))}
 html body :is(.edit-manifesto,.edit-owner,.edit-care){background:var(--sand);color:var(--muted)}
 html body :is(.edit-intro__copy p,.edit-manifesto__copy p,.edit-care__copy p,.edit-owner__copy p,.edit-card__index,.piece p,.piece .piece__price,.eyebrow):not(#a){color:var(--muted)!important}
 html body #post :is(p,li){color:var(--muted)}
@@ -51,7 +51,7 @@ html body :is(.shared-dialog,.product-photo-dialog,.analytics-choices)::backdrop
 html body .toast{background:var(--card);color:var(--brown);border-radius:99px}
 
 /* Footer */
-html body .store-footer{background:linear-gradient(180deg,#5a2430,#4b1c27);color:#f3e3d3}
+html body .store-footer{background:linear-gradient(180deg,#77233c,#4c1526);color:#f4e9ce}
 html body .store-footer :is(a,button,p,h2,.store-footer__tag,.store-footer__contact a,.store-footer__brand p:last-child a):not(#a){color:#f3e3d3}
 html body .store-footer :is(a,button):not(#a):hover{color:#fff}
 html body .store-footer :is(h2,.store-footer__contact),html body .store-footer__base{border-color:#f3e3d333}
@@ -60,15 +60,14 @@ html body .store-footer__wave path{fill:var(--ivory)}
 html body .store-footer .store-footer__base a:not(#a):not(#b){background:var(--tan);color:#4f3828}
 @media(prefers-reduced-motion:reduce){html body :is(.button,.btn,.piece a,.cats a,.edit-card){transition:none}html body :is(.button,.btn):not(:disabled):hover{transform:none}}
 /* Depth behind each product photo */
-html body :is(.art,.edit-card__art,.split__art,.cart-photo,.product-thumbnails button,.post-cover,.post-hero){background:radial-gradient(ellipse at 50% 46%,#fffdf8 0,#f9f0e3 52%,#ecdfce 100%);box-shadow:inset 0 14px 30px #7d61492b,inset 0 -8px 20px #7d614914}
+html body :is(.art,.edit-card__art,.split__art,.cart-photo,.product-thumbnails button,.post-cover,.post-hero){background:radial-gradient(ellipse at 50% 46%,#fffdf8 0,#faf3e3 52%,#f4e9ce 100%);box-shadow:inset 0 14px 30px #7d61492b,inset 0 -8px 20px #7d614914}
 html body :is(.art,.edit-card__art,.split__art,.post-cover,.post-hero) img{filter:drop-shadow(0 4px 4px #6b45262e) drop-shadow(-8px 20px 16px #6b452647)}
-/* Deep maroon, the second colour: an arch behind the piece and the second button */
-html body :is(.piece,.product-zoom) .art{position:relative}
-html body :is(.piece,.product-zoom) .art:before{content:"";position:absolute;left:17%;right:17%;top:13%;bottom:0;border-radius:999px 999px 0 0;background:radial-gradient(ellipse at 50% 58%,#8a4350,#5a2430 78%);box-shadow:inset 0 18px 34px #2b0d1580,0 0 0 5px #fffaf0,0 0 0 6px #7d61491f}
-html body :is(.piece,.product-zoom) .art img{position:relative}
-html body :is(.btn--line,.btn--ghost):not([aria-pressed]){background:#5a2430!important;border-color:#5a2430!important;color:#fdf9f1!important}
+/* Burgundy, the second colour: behind each piece, lighter in the middle, darker at the sides */
+html body :is(.piece,.product-zoom) .art{background:radial-gradient(ellipse at 50% 50%,#93405a 0,#77233c 50%,#4c1526 100%);box-shadow:none}
+html body :is(.piece,.product-zoom) .art img{filter:drop-shadow(0 5px 5px #1f060f59) drop-shadow(0 18px 16px #1f060f66)}
+html body :is(.btn--line,.btn--ghost):not([aria-pressed]){background:#77233c!important;border-color:#77233c!important;color:#fdf9f1!important}
 /* Silent film above the home page footer */
 .film{position:relative;margin:clamp(20px,3vw,40px) 0 clamp(28px,3vw,44px)}
 .film video{display:block;width:100%;aspect-ratio:21/10;object-fit:cover;background:#1c1a19}
-.film button{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#fffefae6;color:#5a2430;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.film button{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#fffefae6;color:#77233c;font:600 13px "DM Sans",sans-serif;cursor:pointer}
 .film button:focus-visible{outline:2px solid #fff;outline-offset:2px}

@@ -16,7 +16,7 @@ const collection = [
  ['07-canary','CANARY','Canary Cufflinks','Clear baguettes trace all eight sides of each canary-yellow centre stone.','Cufflinks','Midnight Blue']
 ].map(([src,word,name,desc,kind,tone])=>{
  const slug=src.slice(3);
- return {slug,word,name,desc,kind,tone,link:'product.html?id='+(slug==='rose-weave'?'weave':slug),src:url((slug==='facet'?'10-facet-rose-link':slug==='lion-pendant'?'lion-pendant-glow':src)+'.webp'),room:url('../assets/jaipur-arcade.svg')};
+ return {slug,word,name,desc,kind,tone,link:'product.html?id='+(slug==='rose-weave'?'weave':slug),src:url((slug==='facet'?'10-facet-rose-link':slug==='lion-pendant'?'lion-pendant-glow':src)+'.webp'),room:url(src+'-room.webp')};
 });
 const N=collection.length, total=number(N-1);
 // One foreground ensures that two cutouts or display words can never overlap.
@@ -24,7 +24,6 @@ function mountHero(hero, initial, listen, motion, signal) {
  const get = selector => hero.querySelector(selector);
  const layer = get('.feature-layer'), art = get('.feature-art'), cursor = get('.drag-cursor');
  const label = get('.feature-label'), title = get('h2'), link = get('a');
- const room = get('.feature-room'), nextRoom = get('.feature-next');
  let current = initial, target = initial;
  function render(i) {
    const p = collection[i];
@@ -40,18 +39,13 @@ function mountHero(hero, initial, listen, motion, signal) {
    get('.feature-count').textContent = number(i) + ' / ' + total;
    get('.announcement').textContent = p.name + ', ' + (i+1) + ' of ' + N;
  }
- function backdrop(node,i) {
-   node.style.backgroundImage = 'url("' + collection[i].room + '")';
-   node.dataset.piece = collection[i].slug;
- }
- backdrop(room,initial);
  render(initial);
  // Warm the adjacent images while the current piece is on screen.
  const decoded = new Map();
  function prepare(i) {
    if (!decoded.has(i)) {
      const p = collection[i];
-     const images = [p.src,p.room].map(src=>{
+     const images = [p.src].map(src=>{
        const img = new Image();
        img.src = src;
        return img;
@@ -98,15 +92,13 @@ function mountHero(hero, initial, listen, motion, signal) {
            continue;
          }
          const duration=queue.length ? 300 : 650;
-         backdrop(nextRoom,i);
-         const background=fade(nextRoom,[{opacity:0},{opacity:1}],duration).then(()=>backdrop(room,i));
          await fade(layer,[{opacity:1,transform:'translateX(0) scale(1)'},{opacity:0,transform:'translateX('+(-dir*32)+'px) scale(.97)'}],duration*.35);
          render(i);
          current=i;
          warm(i);
          const entry=fade(layer,[{opacity:0,transform:'translateX('+(dir*42)+'px) scale(1.04)'},{opacity:1,transform:'translateX(0) scale(1)'}],duration*.65);
          if(!preview && !hero.getRootNode().host?.hasAttribute('hero-only') && location.protocol!=='file:') history.replaceState(history.state,'','#'+collection[i].slug);
-         await Promise.all([background,entry]);
+         await entry;
        } catch(error) {
          clearTimeout(timer);
          get('.announcement').textContent='Unable to show this piece. Please try again.';
@@ -183,7 +175,7 @@ class RivaneJewels extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'})}
  connectedCallback(){
    const root=this.shadowRoot;
-   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=jaipur-4')+'">';
+   const style=preview?'<style>'+preview.css+'</style>':'<link rel="stylesheet" href="'+url('showcase.css?v=jaipur-6')+'">';
    this.active=-1;this.frame=0;
    this.style.setProperty('--track-size', (100 + 112.5*(N-1))+'svh');
    this.motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -212,7 +204,7 @@ class RivaneJewels extends HTMLElement{
    root.innerHTML=loadingStyle+style+(piece ? `<section class="product-view" aria-labelledby="product-title">${details}</section>` : `
     <section class="feature" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured jewellery" aria-describedby="gestures">
      <p class="sr" id="gestures">Swipe, drag or use the left and right arrow keys to change pieces.</p>
-     <div class="feature-room"></div><div class="feature-room feature-next"></div>
+     
      <div class="feature-shade"></div>
      <div class="feature-layer">
       <div class="feature-word" aria-hidden="true"></div>
