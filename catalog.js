@@ -90,7 +90,7 @@ const socials=[
  ['Facebook','https://www.facebook.com/houseofjewelux','<path d="M17 3h-2.5A4.5 4.5 0 0 0 10 7.5V10H7v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h2z"/>'],
  ['Pinterest','https://www.pinterest.com/houseofjewelux/','<circle cx="12" cy="12" r="9.5"/><path d="m10 19 2.5-10M9 13c-2.5-4 1-6.5 3.5-6.5s4.5 2 3.5 5-4 3.5-4.800 1.500"/>'],
 ];
-document.querySelectorAll('.store-footer__contact').forEach(el=>el.insertAdjacentHTML('afterend',`<div class="store-footer__social">${socials.map(([name,url,icon])=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${name}</a>`).join('')}</div>`));
+document.querySelectorAll('[data-site-social]').forEach(el=>el.insertAdjacentHTML('beforeend',`<div class="store-footer__social">${socials.map(([name,url,icon])=>`<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></a>`).join('')}</div>`));
 /* Contact links open a WhatsApp chat. Their own href, the contact page, stays as the fallback. */
 const whatsappNumber=String(settings.whatsapp||settings.phone||'').replace(/\D/g,'');
 const whatsappChat=/^[1-9]\d{7,14}$/.test(whatsappNumber)?`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi House of Jewelux, I’d like to know more about your jewellery.')}`:'';
@@ -99,5 +99,11 @@ if(whatsappChat)document.addEventListener('click',event=>{
  if(!link||link.closest('.info-nav')||link.hasAttribute('data-product-order')||link.hasAttribute('data-bag-order')||link.id==='checkout-enquiry')return;
  link.href=whatsappChat;link.target='_blank';link.rel='noopener noreferrer';
 },true);
+/* Mailing list. shortcut: sign-ups arrive as WhatsApp messages, move to an email service when one is chosen. */
+document.querySelectorAll('[data-mailing-list]').forEach(form=>{
+ if(!whatsappChat)return;
+ form.hidden=false;
+ form.addEventListener('submit',event=>{event.preventDefault();window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Please add me to the House of Jewelux mailing list: '+form.querySelector('input').value.trim())}`,'_blank','noopener');});
+});
 /* Page titles and descriptions from the admin SEO tab, so edits show without a redeploy. */
 (()=>{if(typeof location==='undefined')return;const file=location.pathname.split('/').pop()||'index.html',key={'index.html':'home','shop.html':'shop','about.html':'about','blog.html':'blog'}[file],p=key&&site.seo?.[key];if(!p)return;document.title=p.title;document.querySelector('meta[name=description]')?.setAttribute('content',p.description);})();

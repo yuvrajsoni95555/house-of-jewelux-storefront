@@ -138,3 +138,38 @@ html body #page-products>p{grid-column:1/-1}
 /* Navigation one step darker than the page */
 html body .page-header,html body .page-header .shared-mobile-nav{background:#fbdcc9!important;border-color:#eec6b0!important}
 html body .page-header :is(a,button){color:var(--ink);font-weight:500}
+/* Footer: mailing row, then sorted columns */
+html body .store-footer{grid-template-columns:1.25fr 1.35fr .95fr 1fr 1.35fr .8fr;gap:44px clamp(20px,2.4vw,44px);padding-top:104px}
+html body .store-footer__mail{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px 24px}
+html body .store-footer__mail label{color:var(--ivory);font-size:clamp(20px,1.8vw,28px);letter-spacing:.05em;text-transform:uppercase}
+html body .store-footer__mail div{display:flex}
+html body .store-footer__mail input:not([type=radio]):not([type=checkbox]){flex:1;min-width:0;min-height:50px;padding:0 16px;border:1px solid #ffefe480;border-radius:0;background:transparent;color:var(--ivory);font-size:16px}
+html body .store-footer__mail input::placeholder{color:var(--ivory);opacity:.85}
+html body .store-footer__mail button{width:52px;border:0;background:none;font-size:22px;cursor:pointer}
+html body .store-footer__mail small{grid-column:2;font-size:var(--fs-sm)}
+html body .store-footer :is(a,button,input):focus-visible{outline-color:var(--ivory)}
+html body .store-footer__brand>a::before{content:none}
+html body .store-footer__brand>a img{opacity:1;width:clamp(150px,13vw,230px)}
+html body .store-footer__tag{margin:14px 0 0;line-height:1.6}
+html body .store-footer h2:not(#a):not(#b):not(#c){margin:0 0 12px;padding:0;border:0;font:500 var(--fs-md)/1.4 'DM Sans',Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
+html body .store-footer nav{display:block}
+html body .store-footer :is(nav a,.store-footer__call>a){display:block;padding:5px 0;font-size:var(--fs-sm);line-height:1.5}
+html body .store-footer__shop{columns:2;column-gap:16px}
+html body .store-footer__shop h2{column-span:all}
+html body .store-footer__shop a{break-inside:avoid}
+html body .store-footer__contact{margin:0;padding:0;border:0;font-size:var(--fs-sm);line-height:1.9}
+html body .store-footer__contact a{text-decoration:none;overflow-wrap:anywhere}
+html body .store-footer__call>a{text-decoration:underline;text-underline-offset:3px}
+html body .store-footer__social{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 0 -10px}
+html body .store-footer__social a{justify-content:center;width:44px;height:44px}
+html body .store-footer__base{margin-top:0;padding-top:20px}
+@media(max-width:1100px){html body .store-footer{grid-template-columns:1.3fr 1fr 1fr}html body .store-footer__call>a{min-height:40px}}
+@media(max-width:700px){
+html body .store-footer{grid-template-columns:1fr 1fr;gap:32px 20px;padding-top:84px}
+html body .store-footer__mail{grid-template-columns:1fr;gap:12px}
+html body .store-footer__mail small{grid-column:1}
+html body :is(.store-footer__brand,.store-footer__shop,.store-footer__call,.store-footer__follow){grid-column:1/-1}
+html body .store-footer__brand>a{margin-inline:auto}
+html body .store-footer__tag{text-align:center}
+html body .store-footer :is(nav a,.store-footer__call>a){display:flex;align-items:center;min-height:40px;padding:0}
+}
