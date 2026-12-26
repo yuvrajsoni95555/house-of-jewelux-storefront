@@ -345,21 +345,23 @@ dialog::backdrop{background:#090807b8}
 
 .feature-controls{display:none}
 
-/* Jaipur cream theme colours for the slideshow; layout and motion stay the same. */
-:host{background:#fdf9f1;color:#755c49}
-.feature{background:#fdf9f1!important;color:#755c49!important}
-.feature:focus-visible,.feature-controls button:focus-visible{outline-color:#7b5b43}
-.feature-word{background:none!important;color:#a9846740!important;-webkit-text-fill-color:currentColor}
-.feature-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;color:#7b5b43;text-shadow:none}
-.feature-body,.feature-tag,.feature-meta,.feature .micro{color:#755c49;text-shadow:none}
-.feature-art,[data-piece] .feature-art{filter:drop-shadow(0 5px 4px #3a251a59) drop-shadow(0 26px 22px #3a251a59)}
-.feature-copy a{border:0!important;border-radius:99px;background:linear-gradient(100deg,#cfb39a,#dcc5b0 50%,#c8a98d)!important;color:#4f3828!important;box-shadow:0 8px 22px #a9846740}
-.feature-controls button{border-color:#cfb39a;background:#fffefa;color:#755c49;border-radius:99px}
-.drag-cursor{border-color:#cfb39a!important;background:#fffefad9!important;color:#7b5b43!important}
-.gesture-tip:after{background:#cfb39a}
-.explore:focus-visible{outline-color:#7b5b43}
-/* Cream slide: pure white behind the piece, deeper at the edges. */
-.feature-shade{background:radial-gradient(ellipse at 68% 48%,#fff 0,#fff 38%,#f4e9ce 78%,#ecdcb8 100%)}
+/* Ivory and maroon for the slideshow; layout and motion stay the same. */
+:host{background:#fcf9f6;color:#5e4b4f}
+.feature{background:#fcf9f6!important;color:#5e4b4f!important}
+.feature:focus-visible,.feature-controls button:focus-visible{outline-color:#702638}
+.feature-shade{background:url(../assets/maroon-satin.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 18px #30262833)}
+.feature-word{background:none!important;color:#fcf9f62b!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
+.feature-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;color:#302628;text-shadow:none}
+.feature-body,.feature .micro{color:#5e4b4f;text-shadow:none}
+.feature .feature-tag,.feature .feature-meta{color:#fcf9f6;text-shadow:none}
+.feature-art,[data-piece] .feature-art{filter:drop-shadow(0 5px 4px #1a060c73) drop-shadow(0 24px 20px #1a060c73)}
+.feature-copy a{border:0!important;border-radius:4px;background:#702638!important;color:#fff!important;box-shadow:none}
+.feature-copy a:hover{background:#561a2a!important}
+.feature-controls button{border-color:#702638;background:#fff;color:#702638}
+.drag-cursor{border-color:#702638!important;background:#ffffffd9!important;color:#702638!important}
+.gesture-tip:after{background:#fcf9f699}
+.explore:focus-visible{outline-color:#702638}
 @media (max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){
- .feature-shade{background:radial-gradient(ellipse at 50% 30%,#fff 0,#fff 42%,#f4e9ce 100%)}
+ .feature .feature-meta{color:#302628}
+ .feature-shade{bottom:46%;background-image:url(../assets/maroon-satin-small.webp)}
 }
