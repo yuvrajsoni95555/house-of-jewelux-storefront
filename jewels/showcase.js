@@ -234,7 +234,7 @@ class RivaneJewels extends HTMLElement{
     <div class="track" role="region" aria-label="The House of Jewelux jewellery edit">
       <div class="stage">
        ${collection.map((p,i)=>`<section class="scene ${p.slug}" aria-label="${p.name}, piece ${i+1} of ${N}" style="opacity:${i?0:1}" ${i?'inert aria-hidden="true"':''}>
-          <img class="room" alt="" draggable="false" src="${p.room}" fetchpriority="${i?'low':'high'}">
+          <img class="room" loading="lazy" alt="" draggable="false" src="${p.room}" fetchpriority="${i?'low':'high'}">
           <div class="wash"></div><div class="word" aria-hidden="true">${p.word}</div>
           <img class="piece" src="${p.src}" alt="${p.name}" draggable="false" fetchpriority="${i?'low':'high'}">
           <div class="count micro">${number(i)} <span>/ ${total}</span></div>
